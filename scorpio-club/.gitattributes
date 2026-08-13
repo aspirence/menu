@@ -1,0 +1,14 @@
+# Normalise line endings for text, and be explicit about what is binary.
+# This project's CSS and JS were corrupted once by a tool that re-encoded them,
+# so the binary assets are pinned rather than left to auto-detection.
+
+* text=auto eol=lf
+
+*.bat text eol=crlf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.pdf  binary

@@ -1,0 +1,10 @@
+{
+  "name": "scorpio-digital-menu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Scorpio Club — Dyne @ Six interactive 3D menu booklet",
+  "scripts": {
+    "start": "node serve.js",
+    "build:pages": "python build/build.py"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "The Scorpio Club — Food & Beverage Menu",
+  "short_name": "Scorpio Menu",
+  "description": "Dyne @ Six — browse the food & beverage menu as an interactive 3D booklet.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1511",
+  "theme_color": "#10201a",
+  "icons": [
+    { "src": "assets/img/favicon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

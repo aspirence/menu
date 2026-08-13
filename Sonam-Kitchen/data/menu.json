@@ -1,0 +1,1108 @@
+{
+ "totalPages": 12,
+ "pages": [
+  {
+   "page": 1,
+   "kind": "info",
+   "title": ""
+  },
+  {
+   "page": 2,
+   "kind": "info",
+   "title": ""
+  },
+  {
+   "page": 3,
+   "kind": "menu",
+   "title": "BEVERAGES & TEA · SALAD RAITA & PAPAD"
+  },
+  {
+   "page": 4,
+   "kind": "menu",
+   "title": "SNACKS · CHAAT"
+  },
+  {
+   "page": 5,
+   "kind": "menu",
+   "title": "SANDWICH · COMBOS · EXTRAS"
+  },
+  {
+   "page": 6,
+   "kind": "menu",
+   "title": "THALI · SOUP · CHINESE STARTER"
+  },
+  {
+   "page": 7,
+   "kind": "menu",
+   "title": "CHINESE MAIN COURCE · TANDOOR"
+  },
+  {
+   "page": 8,
+   "kind": "menu",
+   "title": "PARATHA, KULCHA & NAAN"
+  },
+  {
+   "page": 9,
+   "kind": "menu",
+   "title": "VEGETABLE & CURRIES"
+  },
+  {
+   "page": 10,
+   "kind": "menu",
+   "title": "RICE & BIRYANI · DESSERT"
+  },
+  {
+   "page": 11,
+   "kind": "divider",
+   "title": "CONTACT US"
+  },
+  {
+   "page": 12,
+   "kind": "info",
+   "title": ""
+  }
+ ],
+ "sections": [
+  {
+   "title": "BEVERAGES & TEA",
+   "page": 3,
+   "items": [
+    {
+     "name": "MASALA TEA",
+     "desc": "",
+     "price": "0.3 OMR"
+    },
+    {
+     "name": "COFFEE",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "LIME WATER",
+     "desc": "",
+     "price": "0.6 OMR"
+    },
+    {
+     "name": "LIME SODA",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "MINT LIME SODA",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "PLAIN CHHAAS",
+     "desc": "A light and refreshing yogurt-based drink, mildly spiced and perfect for cooling down and aiding digestion.",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "MASALA CHHAAS",
+     "desc": "",
+     "price": "0.7 OMR"
+    },
+    {
+     "name": "PLAIN LASSI",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "MANGO LASSI",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "VANILLA MILK SHAKE",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "VANILLA MILK SHAKE WITH ICE CREAM",
+     "desc": "",
+     "price": "1.4 OMR"
+    },
+    {
+     "name": "MANGO MILK SHAKE",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "MANGO MILK SHAKE WITH ICE CREAM",
+     "desc": "",
+     "price": "1.6 OMR"
+    },
+    {
+     "name": "CHOCOLATE MILK SHAKE",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "CHOCOLATE MILK SHAKE WITH ICE CREAM",
+     "desc": "",
+     "price": "1.6 OMR"
+    },
+    {
+     "name": "COLD COFFEE",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "COLD COFFEE WITH ICE CREAM",
+     "desc": "",
+     "price": "1.4 OMR"
+    },
+    {
+     "name": "WATER SMALL",
+     "desc": "",
+     "price": "0.2 OMR"
+    },
+    {
+     "name": "WATER BIG",
+     "desc": "",
+     "price": "0.3 OMR"
+    }
+   ]
+  },
+  {
+   "title": "SALAD RAITA & PAPAD",
+   "page": 3,
+   "items": [
+    {
+     "name": "GREEN SALAD",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "KACHUMBER SALAD",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "FRUIT SALAD",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "ROASTED PAPAD-LIJJAT",
+     "desc": "",
+     "price": "0.3 OMR"
+    },
+    {
+     "name": "FRIED PAPAD",
+     "desc": "",
+     "price": "0.4 OMR"
+    },
+    {
+     "name": "MASALA PAPAD",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "MIX VEG RAITA",
+     "desc": "",
+     "price": "0.6 OMR"
+    },
+    {
+     "name": "BOONDI RAITA",
+     "desc": "",
+     "price": "0.7 OMR"
+    }
+   ]
+  },
+  {
+   "title": "SNACKS",
+   "page": 4,
+   "items": [
+    {
+     "name": "SAMOSA 2P",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "BATATA VADA 2P",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "KHASTA KACHORI 2P",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "ONION BHAJIA",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "MIX VEG PAKODA",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "VADA PAV",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "SAMOSA PAV",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "KACHORI PAV",
+     "desc": "A delightful Indian street food, Kachori Pav features crispy, golden kachoris (deep-fried stuffed pastries) served with soft pav (bread rolls).",
+     "price": "0.5 OMR"
+    }
+   ]
+  },
+  {
+   "title": "CHAAT",
+   "page": 4,
+   "items": [
+    {
+     "name": "BHEL PURI PANI PURI",
+     "desc": "",
+     "price": "0.9 OMR"
+    },
+    {
+     "name": "SUKHA PURI",
+     "desc": "",
+     "price": "0.9 OMR"
+    },
+    {
+     "name": "SEV PURI",
+     "desc": "",
+     "price": "0.9 OMR"
+    },
+    {
+     "name": "DAHI SEV PURI",
+     "desc": "",
+     "price": "0.9 OMR"
+    },
+    {
+     "name": "SAMOSA CHHOLE",
+     "desc": "",
+     "price": "0.9 OMR"
+    },
+    {
+     "name": "PAPDI CHAAT",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "KACHORI CHAAT",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "TIKKI CHAAT",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "DAHI VADA",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "RAJ KACHORI",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "SONAM'S SPECIAL",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "CHAAT PLATTER",
+     "desc": "",
+     "price": "2.5 OMR"
+    }
+   ]
+  },
+  {
+   "title": "SANDWICH",
+   "page": 5,
+   "items": [
+    {
+     "name": "PANEER CHUTNEY SANDWICH",
+     "desc": "",
+     "price": "0.9 OMR"
+    },
+    {
+     "name": "CHEESE SANDWICH GRILL",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "CHEESE GRILL CLUB SANDWICH",
+     "desc": "",
+     "price": "1.7 OMR"
+    },
+    {
+     "name": "PANEER GRILL CLUB SANDWICH",
+     "desc": "",
+     "price": "1.7 OMR"
+    }
+   ]
+  },
+  {
+   "title": "COMBOS",
+   "page": 5,
+   "items": [
+    {
+     "name": "PAV BHAJI",
+     "desc": "A street food legend from the heart of Mumbai! A thick, buttery blend of mashed vegetables cooked in aromatic spices.",
+     "price": "1.3 OMR"
+    },
+    {
+     "name": "CHEESE PAV BHAJI",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "PANEER PAV BHAJI",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "CHHOLE BHATURE",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "VEGETABLE KATHI ROLL",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "PANEER KATHI ROLL",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "PANEER TIKKA KATHI ROLL",
+     "desc": "",
+     "price": "1.8 OMR"
+    }
+   ]
+  },
+  {
+   "title": "EXTRAS",
+   "page": 5,
+   "items": [
+    {
+     "name": "EXTRA PAV",
+     "desc": "",
+     "price": "0.2 OMR"
+    },
+    {
+     "name": "EXTRA BHAJI",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "EXTRA BHATURA",
+     "desc": "",
+     "price": "0.4 OMR"
+    },
+    {
+     "name": "EXTRA CHHOLE (WITH PARATHA KULCHA)",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "EXTRA DAL MAKHANI ( WITH PARATHA KULCHA)",
+     "desc": "",
+     "price": "1 OMR"
+    }
+   ]
+  },
+  {
+   "title": "THALI",
+   "page": 6,
+   "items": [
+    {
+     "name": "1 CURRY, 1 SUKHA SABJI, 1 LEGUME CURRY, 1 DAL, RICE, TAWA ROTI, CHHAS, PAPAD, SALAD, ACHAR (NO SHARING)",
+     "desc": "",
+     "price": "1.6 OMR"
+    },
+    {
+     "name": "TAKE AWAY CHARGES",
+     "desc": "",
+     "price": "0.2 OMR"
+    }
+   ]
+  },
+  {
+   "title": "SOUP",
+   "page": 6,
+   "items": [
+    {
+     "name": "PALAK SOUP",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "SWEET CORN SOUP",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "MANCHOW SOUP",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "HOT AND SOUR SOUP",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "VEG CLEAR SOUP",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "LEMON CORIANDER SOUP",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "CREAM OF TOMATO SOUP",
+     "desc": "",
+     "price": "1.3 OMR"
+    },
+    {
+     "name": "CREAM OF MUSHROOM SOUP",
+     "desc": "",
+     "price": "1.5 OMR"
+    }
+   ]
+  },
+  {
+   "title": "CHINESE STARTER",
+   "page": 6,
+   "items": [
+    {
+     "name": "CRISPY VEG CRISPY CORN",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "CHINESE BHEL",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "HONEY CHILLI POTATO",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "SPRING ROLL",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "VEG MANCHURIAN DRY",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "GOBI MANCHURIAN DRY",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "MUSHROOM CHILLY DRY",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "PANEER CHILLY DRY",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "BUTTER GARLIC MUSHROOM",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "VEG MOMOS",
+     "desc": "",
+     "price": "2.3 OMR"
+    },
+    {
+     "name": "VEG MOMOS FRIED",
+     "desc": "",
+     "price": "1.7 OMR"
+    },
+    {
+     "name": "VEG KURKURE MOMOS",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "PANEER MOMOS",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "PANEER MOMOS FRIED",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "PANEER KURKURE MOMOS",
+     "desc": "",
+     "price": "2.1 OMR"
+    },
+    {
+     "name": "FRENCH FRIES",
+     "desc": "",
+     "price": "2.3 OMR"
+    },
+    {
+     "name": "PERI PERI FRENCH FRIES",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "FRENCH FRIES WITH SPECIAL SAUCE",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "POTATO CORN CHEESE COROQUTES",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "POTATO JALEPINO",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "CORN POPPERS",
+     "desc": "",
+     "price": "2 OMR"
+    }
+   ]
+  },
+  {
+   "title": "CHINESE MAIN COURCE",
+   "page": 7,
+   "items": [
+    {
+     "name": "VEG MANCHURIAN GRAVY",
+     "desc": "",
+     "price": "1.9 OMR"
+    },
+    {
+     "name": "GOBI MANCHURIAN GRAVY",
+     "desc": "",
+     "price": "2.1 OMR"
+    },
+    {
+     "name": "PANEER CHILLY GRAVY",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "VEG HAKKA NOODLES",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "CHILLY GARLIC NOODLES",
+     "desc": "",
+     "price": "1.9 OMR"
+    },
+    {
+     "name": "SCHEZWAN NOODLES",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "VEG FRIED RICE",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "CHILLY GARLIC FRIED RICE",
+     "desc": "",
+     "price": "1.9 OMR"
+    },
+    {
+     "name": "SCHEZWAN FRIED RICE",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "TOMATO PASTA",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "WHITE SAUCE PASTA",
+     "desc": "",
+     "price": "2.5 OMR"
+    }
+   ]
+  },
+  {
+   "title": "TANDOOR",
+   "page": 7,
+   "items": [
+    {
+     "name": "TANDOORI BHARWAN AALOO",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "TANDOORI GOBHI",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "TANDOORI MUSHROOM",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "PANEER TIKKA",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "LAHSUNI PANEER TIKKA",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "PERI PERI PANEER TIKKA",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "MALAI PANEER TIKKA",
+     "desc": "",
+     "price": "2.5 OMR"
+    },
+    {
+     "name": "MALAI BROCCOLI",
+     "desc": "",
+     "price": "2.5 OMR"
+    },
+    {
+     "name": "HARA BHARA KABAB ( SALOW/FRY )",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "RAJMA GALAUTI KABAB",
+     "desc": "",
+     "price": "2.5 OMR"
+    },
+    {
+     "name": "CORN CHEESE SEEK KABAB",
+     "desc": "",
+     "price": "2.5 OMR"
+    },
+    {
+     "name": "SPECIAL TANDOORI PLATTER",
+     "desc": "",
+     "price": "3.5 OMR"
+    },
+    {
+     "name": "TANDOORI MOMOS",
+     "desc": "",
+     "price": "2.2 OMR"
+    }
+   ]
+  },
+  {
+   "title": "PARATHA, KULCHA & NAAN",
+   "page": 8,
+   "items": [
+    {
+     "name": "TANDOORI ROTI",
+     "desc": "Tandoori Roti is a soft, crispy bread baked in a tandoor, known for its smoky flavor and perfect texture.",
+     "price": "0.3 OMR"
+    },
+    {
+     "name": "BUTTER TANDOORI ROTI",
+     "desc": "",
+     "price": "0.4 OMR"
+    },
+    {
+     "name": "MISSI ROTI",
+     "desc": "",
+     "price": "0.4 OMR"
+    },
+    {
+     "name": "BUTTER MISSI ROTI",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "LACHHEDAR PARATHA",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "AALOO PARATHA",
+     "desc": "Soft, golden flatbread stuffed with spiced mashed potatoes, served hot with butter, curd, or pickle. A hearty and flavorful North Indian classic!",
+     "price": "0.7 OMR"
+    },
+    {
+     "name": "CHEESE PARATHA",
+     "desc": "",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "PANEER PARATHA",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "MIX VEG PARATHA ONION PARATHA",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "PLAIN KULCHA",
+     "desc": "",
+     "price": "0.7 OMR"
+    },
+    {
+     "name": "BUTTER KULCHA",
+     "desc": "",
+     "price": "0.4 OMR"
+    },
+    {
+     "name": "GARLIC KULCHA",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "MASALA KULCHA",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "AALOO KULCHA",
+     "desc": "",
+     "price": "0.7 OMR"
+    },
+    {
+     "name": "PANEER KULCHA",
+     "desc": "",
+     "price": "0.7 OMR"
+    },
+    {
+     "name": "MIX VEG KULCHA",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "ONION KULCHA",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "NAAN",
+     "desc": "A soft, fluffy Indian flatbread baked in a tandoor and generously brushed with melted butter and freshly minced garlic.",
+     "price": "0.7 OMR"
+    },
+    {
+     "name": "BUTTER NAAN",
+     "desc": "",
+     "price": "0.3 OMR"
+    },
+    {
+     "name": "GARLIC NAAN",
+     "desc": "",
+     "price": "0.4 OMR"
+    },
+    {
+     "name": "BUTTER GARLIC NAAN",
+     "desc": "",
+     "price": "0.5 OMR"
+    },
+    {
+     "name": "CHEESE STUFFED",
+     "desc": "",
+     "price": "0.6 OMR"
+    },
+    {
+     "name": "GARLIC NAAN",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "BREAD BASKET",
+     "desc": "",
+     "price": "2.4 OMR"
+    }
+   ]
+  },
+  {
+   "title": "VEGETABLE & CURRIES",
+   "page": 9,
+   "items": [
+    {
+     "name": "JEERA AALOO",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "AALOO GOBHI",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "AALOO MATAR",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "BHINDI MASALA",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "BHINDI DO PYAZA",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "DAHI WALE BHINDI",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "MIX VEG JHALFREZI",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "MIX VEG DIWANI HANDI",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "MIX VEG KOLHAPURI",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "VEG MAKHANWALA",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "LAHSUNI PALAK",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "CORN PALAK",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "MUSHROOM MATAR MASALA",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "MUSHROOM DO PYAZA",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "NAVRATAN KORMA",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "METHI MATAR MALAI",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "METHI CORN MALAI",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "PANEER BUTTER MASALA",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "MATAR PANEER",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "PALAK PANEER",
+     "desc": "A wholesome and flavorful North Indian delicacy – tender paneer cubes cooked in a velvety green spinach gravy, mildly spiced with ginger, garlic, and aromatic masalas.",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "KADAI PANEER",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "PANEER METHI MALAI",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "PANEER MAKHANWALA",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "PANEER KOLHAPURI",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "PANEER TIKKA MASALA",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "LAHSUNI PANEER",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "PANEER BHURJI",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "SAAHI MALAI KOFTA",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "NARGISHI KOFTA",
+     "desc": "",
+     "price": "2.4 OMR"
+    },
+    {
+     "name": "KAJU KORMA",
+     "desc": "",
+     "price": "2.7 OMR"
+    },
+    {
+     "name": "CHHOLE MASALA",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "DAL FRY",
+     "desc": "",
+     "price": "1.6 OMR"
+    },
+    {
+     "name": "DAL TARKA",
+     "desc": "",
+     "price": "1.6 OMR"
+    },
+    {
+     "name": "DAL MAKHANI",
+     "desc": "",
+     "price": "2 OMR"
+    }
+   ]
+  },
+  {
+   "title": "RICE & BIRYANI",
+   "page": 10,
+   "items": [
+    {
+     "name": "STEAMED RICE",
+     "desc": "",
+     "price": "0.8 OMR"
+    },
+    {
+     "name": "JEERA RICE",
+     "desc": "Fragrant, fluffy basmati rice tempered with cumin seeds (jeera) and lightly sautéed in ghee or oil for a rich, aromatic flavor.",
+     "price": "1.2 OMR"
+    },
+    {
+     "name": "CURD RICE",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "MASALA RICE",
+     "desc": "",
+     "price": "1.5 OMR"
+    },
+    {
+     "name": "VEG PULAO",
+     "desc": "",
+     "price": "1.8 OMR"
+    },
+    {
+     "name": "KAJU PEAS PULAO",
+     "desc": "",
+     "price": "2 OMR"
+    },
+    {
+     "name": "VEG BIRYANI",
+     "desc": "",
+     "price": "2.2 OMR"
+    },
+    {
+     "name": "VEG HYDRABADI BIRYANI",
+     "desc": "",
+     "price": "2.2 OMR"
+    }
+   ]
+  },
+  {
+   "title": "DESSERT",
+   "page": 10,
+   "items": [
+    {
+     "name": "GULAB JAMUN",
+     "desc": "A classic Indian dessert that needs no introduc- tion! Deep-fried golden balls made from khoya (milk solids), soaked in a fragrant sugar syrup infused with cardamom and rose essence.",
+     "price": "0.6 OMR"
+    },
+    {
+     "name": "VANILLA ICE CREAM",
+     "desc": "",
+     "price": "0.6 OMR"
+    },
+    {
+     "name": "MANGO ICE CREAM",
+     "desc": "",
+     "price": "0.7 OMR"
+    },
+    {
+     "name": "RABRI",
+     "desc": "",
+     "price": "1 OMR"
+    },
+    {
+     "name": "SHAHI TUKDA",
+     "desc": "",
+     "price": "1 OMR"
+    }
+   ]
+  }
+ ]
+}

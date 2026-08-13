@@ -1,0 +1,22 @@
+# The source artwork — 136 MB, which is past GitHub's hard 100 MB per-file
+# limit, so it cannot be pushed on a normal remote.
+#
+# It is only needed to RE-RENDER the page images (npm run build:pages → build/build.py).
+# The rendered output in assets/pages/ IS committed, so a fresh clone runs and
+# serves the menu without it. Keep the PDF alongside the repo if you need to
+# rebuild; drop it back in at the project root under this exact name.
+Menu design - FINAL.pdf
+
+node_modules/
+
+# build/build.py is Python
+__pycache__/
+*.pyc
+
+# editor / OS droppings
+.vscode/
+.idea/
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store

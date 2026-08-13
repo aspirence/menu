@@ -1,0 +1,24 @@
+# Nothing listed here is needed to SERVE the menu. The rendered page images in
+# assets/pages/ and the search index in data/menu.json are committed, so the
+# site is already built — there is no deploy-time build step at all.
+#
+# This file matters for `vercel` CLI deploys, which upload the working
+# directory rather than a git checkout: without it the 136 MB source PDF sitting
+# at the project root gets uploaded on every deploy.
+
+# Source artwork, 136 MB. Only used by build/build.py to re-render assets
+# locally (npm run build:pages). Also in .gitignore.
+Menu design - FINAL.pdf
+
+# Local-only tooling
+build/
+serve.js
+allow-on-wifi.bat
+package-lock.json
+node_modules/
+
+# Not referenced by index.html, the CSS, the manifest or anything else — the
+# booklet paints no background of its own by design.
+bg.png
+
+.DS_Store

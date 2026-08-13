@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>Jugnu Indian Cuisine &middot; Menu</title>
+<meta name="description" content="Jugnu Indian Cuisine, Greenway — fine dining, bar &amp; tandoor. Browse our menu as an interactive 3D booklet.">
+<meta name="theme-color" content="#10121a">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preload" as="image" href="assets/pages/p01.webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-400.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ─────────────  LOADER  ───────────── -->
+<div id="loader" class="loader">
+  <div class="loader__inner">
+    <img class="loader__logo" src="assets/img/logo.png" alt="Jugnu Indian Cuisine" width="260" height="204">
+    <p class="loader__tag">Fine Dining &middot; Bar &middot; Tandoor</p>
+    <div class="loader__bar"><span id="loaderFill"></span></div>
+    <p class="loader__pct"><span id="loaderPct">0</span>%</p>
+  </div>
+</div>
+
+
+<!-- ─────────────  STAGE  ───────────── -->
+<div id="stage" class="stage" hidden>
+
+  <!-- Top-right controls. Music and zoom on every screen; Menu and Search are
+       phone-only, because a phone has no keyboard to reach them with. -->
+  <header class="topbar">
+    <button class="tbtn" id="btnZoom" aria-label="Zoom the book" title="Zoom (Z)">
+      <svg viewBox="0 0 24 24" class="i-in" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/>
+      </svg>
+      <svg viewBox="0 0 24 24" class="i-out" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M8 11h6"/>
+      </svg>
+    </button>
+    <button class="tbtn" id="btnFull" aria-label="Fullscreen" aria-pressed="false" title="Fullscreen (F)">
+      <svg viewBox="0 0 24 24" class="i-on" aria-hidden="true">
+        <path d="M9 4H4v5M20 9V4h-5M15 20h5v-5M4 15v5h5"/>
+      </svg>
+      <svg viewBox="0 0 24 24" class="i-off" aria-hidden="true">
+        <path d="M4 9h5V4M20 9h-5V4M15 20v-5h5M9 20v-5H4"/>
+      </svg>
+    </button>
+
+    <button class="btn btn--phone" id="btnContents" aria-label="Open contents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Menu</span>
+    </button>
+    <button class="btn btn--phone" id="btnSearch" aria-label="Search the menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <span>Search</span>
+    </button>
+  </header>
+
+  <main class="viewport" id="viewport">
+    <button class="pager pager--prev" id="btnPrev" aria-label="Previous page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <div class="book-stage" id="bookStage">
+      <!-- the block of paper either side of the spread: thick where pages are
+           still unread, thinning as they are turned -->
+      <div class="edge edge--left" id="edgeLeft" aria-hidden="true"></div>
+      <div class="edge edge--right" id="edgeRight" aria-hidden="true"></div>
+      <div class="book-wrap" id="bookWrap">
+        <div id="book" class="book"></div>
+      </div>
+      <div class="book-shadow" aria-hidden="true"></div>
+    </div>
+
+    <button class="pager pager--next" id="btnNext" aria-label="Next page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+  </main>
+
+</div>
+
+
+<!-- ─────────────  CONTENTS DRAWER  ───────────── -->
+<aside class="panel panel--right" id="contentsPanel" hidden>
+  <div class="panel__head">
+    <h2>Contents</h2>
+    <button class="btn btn--icon" data-close aria-label="Close contents">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel__body">
+    <nav class="toc" id="tocList"></nav>
+  </div>
+</aside>
+
+
+<!-- ─────────────  SEARCH  ───────────── -->
+<aside class="panel panel--left" id="searchPanel" hidden>
+  <div class="panel__head">
+    <h2>Search the menu</h2>
+    <button class="btn btn--icon" data-close aria-label="Close search">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel__body">
+    <div class="search__field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input type="search" id="searchInput" placeholder="Try &ldquo;paneer&rdquo;, &ldquo;tandoor&rdquo;, &ldquo;biryani&rdquo;&hellip;"
+             autocomplete="off" spellcheck="false" aria-label="Search dishes">
+    </div>
+    <div class="chips" id="dietFilter" role="group" aria-label="Filter by type">
+      <button class="chip is-on" data-diet="all">All</button>
+      <button class="chip" data-diet="veg"><i class="dot dot--veg"></i>Veg</button>
+      <button class="chip" data-diet="nonveg"><i class="dot dot--nonveg"></i>Non-veg</button>
+      <button class="chip" data-diet="gf">Gluten-free</button>
+      <button class="chip" data-diet="nf">Nut-free</button>
+      <button class="chip" data-diet="df">Dairy-free</button>
+    </div>
+    <p class="search__meta" id="searchMeta"></p>
+    <div class="results" id="searchResults"></div>
+  </div>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+
+
+<script src="assets/js/page-flip.browser.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

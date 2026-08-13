@@ -1,0 +1,13 @@
+{
+  "name": "Jugnu Indian Cuisine — Menu",
+  "short_name": "Jugnu Menu",
+  "description": "Fine dining, bar & tandoor in Greenway — browse the menu as an interactive 3D booklet.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08090e",
+  "theme_color": "#10121a",
+  "icons": [
+    { "src": "assets/img/favicon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,789 @@
+/* ==========================================================================
+   The Scorpio Club — Digital 3D Menu
+   Palette lifted from the printed menu: cream paper, deep forest green, brass.
+   ========================================================================== */
+
+:root {
+  --paper:        #e9e4db;
+  --paper-warm:   #f4e6da;
+  --green:        #2f4a38;
+  --green-deep:   #1b2f24;
+  --green-ink:    #37513f;
+  --gold:         #a9762f;
+  --gold-lt:      #c99a4e;
+  --gold-pale:    #e3c68d;
+
+  --bg-0:         #0b1511;
+  --bg-1:         #12241c;
+  --bg-2:         #163024;
+
+  --glass:        rgba(233, 228, 219, .07);
+  --glass-brd:    rgba(227, 198, 141, .22);
+  --txt:          #ece7dd;
+  --txt-dim:      #a8b3aa;
+
+  --ff-display:   'Playfair Display', 'Times New Roman', serif;
+  --ff-body:      'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --bar-h:        62px;
+  --ease:         cubic-bezier(.22, .61, .36, 1);
+  --radius:       14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+/* The surface the booklet lies on: a flat light grey, no texture.
+
+   To put a texture back instead, add a fixed full-screen layer pointing at one
+   of the images in assets/img/ — bg-stone.webp (grey concrete) or bg.webp
+   (jungle green):
+
+     body::before {
+       content: ''; position: fixed; inset: 0; z-index: -1;
+       background: url('../img/bg-stone.webp') center / cover no-repeat;
+       transform: translateZ(0);          // keeps the page turn at 60fps
+     }
+
+   Or set this rule to `transparent` for an iframe embed, so the host page
+   shows through around the book. */
+html, body { background: #f6f6f7; }
+
+body {
+  font-family: var(--ff-body);
+  color: var(--txt);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+
+/* ══════════════════  LOADER  ══════════════════ */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  transition: opacity .6s var(--ease), visibility .6s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+
+.loader__inner { text-align: center; padding: 24px; }
+
+.loader__logo {
+  width: min(240px, 52vw);
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(78%) sepia(38%) saturate(560%) hue-rotate(348deg) brightness(92%) contrast(88%);
+  animation: breathe 3.4s var(--ease) infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: .82; transform: translateY(0) scale(1); }
+  50%      { opacity: 1;   transform: translateY(-5px) scale(1.02); }
+}
+
+/* brass reads on a light or a dark backdrop, which is what we now sit on */
+.loader__tag {
+  margin: 22px 0 30px;
+  font-size: .74rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.loader__bar {
+  width: min(260px, 62vw);
+  height: 2px;
+  margin: 0 auto;
+  background: rgba(227, 198, 141, .16);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loader__bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+  transition: width .35s var(--ease);
+}
+.loader__pct {
+  margin: 14px 0 0;
+  font-size: .68rem;
+  letter-spacing: .22em;
+  color: var(--gold);
+  opacity: .7;
+}
+
+
+/* ══════════════════  STAGE  ══════════════════ */
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  animation: rise .8s var(--ease) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ── top-right controls ──
+   Music and zoom sit here on every screen. Menu and Search join them on
+   phones only — desktop reaches those from the keyboard, a phone cannot. */
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  pointer-events: none;          /* only the buttons should catch taps */
+}
+.topbar > * { pointer-events: auto; }
+
+/* the small round ones */
+.tbtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--gold-pale);
+  background: rgba(11, 21, 17, .55);
+  border: 1px solid var(--glass-brd);
+  backdrop-filter: blur(10px);
+  transition: background .25s, transform .2s var(--ease);
+}
+.tbtn:hover { background: rgba(11, 21, 17, .8); transform: scale(1.08); }
+.tbtn:active { transform: scale(.94); }
+.tbtn svg { width: 18px; height: 18px; }
+
+/* fullscreen swaps to the shrink arrows once it is on */
+.tbtn .i-on { display: none; }
+.tbtn .i-off { display: block; }
+.tbtn[aria-pressed="true"] { color: var(--gold-lt); background: rgba(11, 21, 17, .8); }
+.tbtn[aria-pressed="true"] .i-on { display: block; }
+.tbtn[aria-pressed="true"] .i-off { display: none; }
+
+/* the zoom button turns into a zoom-out once the book is enlarged */
+#btnZoom .i-out { display: none; }
+.stage.is-zoomed #btnZoom .i-in { display: none; }
+.stage.is-zoomed #btnZoom .i-out { display: block; }
+.stage.is-zoomed #btnZoom { color: var(--gold-lt); background: rgba(11, 21, 17, .8); }
+
+/* switched on in the phone query below. Two classes on purpose: `.btn` sets
+   display below this rule, and at equal specificity the later one would win. */
+.btn.btn--phone { display: none; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  color: var(--txt);
+  background: var(--glass);
+  border: 1px solid var(--glass-brd);
+  backdrop-filter: blur(10px);
+  transition: background .25s, border-color .25s, transform .2s var(--ease);
+}
+.btn:hover { background: rgba(227, 198, 141, .16); border-color: rgba(227, 198, 141, .45); }
+.btn:active { transform: scale(.96); }
+.btn svg { width: 17px; height: 17px; }
+
+.btn--icon { padding: 0; width: 38px; justify-content: center; }
+
+
+/* ── viewport / book ── */
+
+.viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+/* No perspective or preserve-3d here on purpose. The flip engine sets up its
+   own 3D context on .stf__block, and wrapping that in a second, stronger
+   perspective made the stiff cover pages project enormously as they passed
+   90° — the "tearing" on the first and last pages. An outer transform also
+   breaks the engine's pointer maths, which is what stopped the cursor from
+   grabbing page corners. */
+.book-stage {
+  position: relative;
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Room either side for the page-edge stacks, and a little top and bottom so
+     the book is not jammed against the window. */
+  padding: clamp(10px, 2.2vh, 26px) var(--edge-room, 17px);
+  overflow: hidden;
+  /* centring a closed cover slides the block sideways, so its empty half hangs
+     off the edge. Trimming it keeps the page from gaining a scroll width. The
+     block is never wider than this box and a turning leaf is released back to
+     the centre, so nothing that is actually drawn gets cut. */
+  overflow: hidden;
+}
+
+.book-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── zoomed ──
+   The book is grown by giving it a bigger box, not by scaling it: the engine
+   maps the pointer through getBoundingClientRect but sizes the book from
+   layout, so a CSS scale would put the two out of step by the zoom factor and
+   dragging a corner would miss.
+
+   Once it is bigger than the window the stage scrolls, and the leaves stop
+   taking pointer events so a drag pans the book instead of turning a page —
+   the side arrows still turn. */
+.stage.is-zoomed .book-stage {
+  overflow: auto;
+  justify-content: safe center;
+  align-items: safe center;
+  cursor: grab;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.stage.is-zoomed .book-stage::-webkit-scrollbar { display: none; }
+.stage.is-zoomed .book-stage.is-panning { cursor: grabbing; }
+
+.stage.is-zoomed .book-wrap { width: auto; height: auto; flex: 0 0 auto; }
+.stage.is-zoomed .stf__item { pointer-events: none; }
+.stage.is-zoomed .edge { display: none; }
+
+/* The block is never moved. It used to slide sideways so a closed cover landed
+   in the middle of the window, but that shift had to be dropped the moment a
+   corner was touched — the cover jumped as soon as the cursor reached it. */
+#book.book {
+  width: 100%;
+  height: 100%;
+}
+
+/* the contact shadow is gone with the backdrop — on a transparent page it
+   would read as a grey smear rather than depth */
+.book-shadow { display: none; }
+
+/* ── page-edge stacks ──
+   The cut edges of the paper still to be read, and of what has been turned.
+   Sized from the current page in app.js, so the right block thins as you work
+   through the menu and the left one thickens. z-index 0 keeps them under every
+   leaf the engine draws (those start at 1), so a turning page sweeps over. */
+.edge {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: var(--ex, 0px);
+  top: var(--ey, 0px);
+  width: var(--ew, 0px);
+  height: var(--eh, 0px);
+  opacity: 0;
+  /* fine vertical lines = the edges of individual sheets */
+  background:
+    repeating-linear-gradient(to right,
+      rgba(74, 62, 48, .16) 0 1px,
+      rgba(255, 255, 255, .70) 1px 2px,
+      var(--paper) 2px 4px);
+  /* Only opacity is animated. Transitioning left/width made the browser run
+     layout on every frame of the tween, which cost half the frame rate during
+     a page turn — and the block only changes by about a pixel per turn, so
+     there was nothing to see for it. */
+  transition: opacity .3s var(--ease);
+}
+.edge.is-on { opacity: 1; }
+
+/* the outer corners of a book block are slightly rounded, and it sits a touch
+   proud of the page it belongs to */
+.edge--right {
+  border-radius: 0 3px 3px 0;
+  box-shadow: 2px 1px 4px rgba(52, 45, 38, .22);
+}
+.edge--left {
+  border-radius: 3px 0 0 3px;
+  box-shadow: -2px 1px 4px rgba(52, 45, 38, .22);
+}
+
+/* StPageFlip internals.
+   The library sizes .stf__wrapper with an aspect-ratio padding hack based on
+   the FULL block width, so in landscape it grows taller than the book and
+   swallows clicks meant for the toolbar. .stf__block is absolutely positioned
+   against .stf__parent, so collapsing the wrapper is safe. */
+.stf__parent { margin: 0 auto; }
+.stf__wrapper {
+  height: 100% !important;
+  padding-bottom: 0 !important;
+  overflow: visible !important;
+}
+
+/* A stiff cover is drawn as a rigid rotateY about the spine. Under the
+   engine's default 2000px perspective its free edge swings toward the viewer
+   and projects up to ~1.4x, reaching well past the book. Flattening the
+   perspective keeps that rotation close to orthographic — the leaf narrows as
+   it turns instead of growing — so it stays over its own half.
+   Interior pages don't read perspective at all (drawSoft uses a 2D rotate plus
+   a clip-path), so the paper curl keeps its full character. */
+.stf__block { perspective: 12000px !important; }
+
+/* A finger dragged across the book is a page turn, never a scroll. Without
+   this the compositor may claim the gesture as a pan before the engine's own
+   handler runs, and the two then fight over the same movement — the page turn
+   stutters and the whole view rubber-bands underneath it. Declaring the intent
+   up front settles it on the compositor thread, so the drag is smooth from the
+   first frame. Touch input only; a mouse is unaffected.
+   The zoomed state deliberately opts back in, since there panning IS the
+   gesture — see .stage.is-zoomed below.
+
+   The class is repeated to out-weigh the library's own rule. It ships
+   `.stf__parent { touch-action: pan-y }` in a <style> it appends to <head> at
+   runtime, which lands after this file — so at equal specificity the library
+   wins on order. Doubling the class outranks it without resorting to
+   !important, which would then have to be fought again by the zoom rule.
+   (pan-y is the library's default because it assumes mobileScrollSupport;
+   that is off here, so the whole gesture belongs to the book.) */
+.stf__parent.stf__parent { touch-action: none; }
+.stage.is-zoomed .stf__parent.stf__parent { touch-action: auto; }
+
+
+.page {
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* Keep every leaf on its own compositor layer. The engine rewrites transform
+   and clip-path on each frame; without this the browser re-rasterises a
+   1241x1754 photo mid-turn and the sweep stutters. */
+.stf__item {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: flat;
+}
+.page img {
+  will-change: transform;
+  transform: translateZ(0);
+}
+.page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;   /* cells already match A4 — never crop menu content */
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+/* No gutter shading and no page shadow — nothing is painted around or over
+   the artwork, so the only thing on screen is the menu itself. */
+
+/* Side pagers float over the book instead of sitting beside it, so the
+   booklet itself gets every pixel of the window. */
+.pager {
+  position: absolute;
+  top: 50%;
+  margin-top: -23px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--gold-pale);
+  background: rgba(11, 21, 17, .55);
+  border: 1px solid var(--glass-brd);
+  backdrop-filter: blur(10px);
+  transition: background .25s, transform .2s var(--ease), opacity .25s;
+  z-index: 15;
+}
+.pager--prev { left: clamp(6px, 1.4vw, 20px); }
+.pager--next { right: clamp(6px, 1.4vw, 20px); }
+.pager:hover { background: rgba(11, 21, 17, .78); transform: scale(1.08); }
+.pager:active { transform: scale(.94); }
+.pager[disabled] { opacity: 0; pointer-events: none; }
+.pager svg { width: 22px; height: 22px; }
+
+
+/* the first-run "drag the corner" hint was removed, as was the bottom toolbar —
+   navigation is the side arrows, the page itself, and the contents drawer */
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--txt-dim);
+  transition: color .22s, background .22s, transform .18s var(--ease);
+}
+.tool:hover { color: var(--gold-pale); background: var(--glass); }
+.tool:active { transform: scale(.9); }
+
+
+/* ══════════════════  PANELS (contents / search)  ══════════════════ */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(4, 10, 8, .6);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+}
+.scrim.is-on { opacity: 1; }
+
+.panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(400px, 92vw);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #14261e, #0d1a14);
+  border-left: 1px solid var(--glass-brd);
+  box-shadow: 0 0 60px rgba(0, 0, 0, .6);
+  transition: transform .42s var(--ease);
+}
+.panel--right { right: 0; transform: translateX(102%); }
+.panel--left  { left: 0; border-left: 0; border-right: 1px solid var(--glass-brd); transform: translateX(-102%); }
+.panel.is-open { transform: none; }
+
+.panel__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  padding-top: max(20px, env(safe-area-inset-top));
+  border-bottom: 1px solid rgba(227, 198, 141, .14);
+}
+.panel__head h2 {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--paper);
+}
+
+.panel__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 20px 30px;
+  -webkit-overflow-scrolling: touch;
+}
+.panel__body::-webkit-scrollbar { width: 8px; }
+.panel__body::-webkit-scrollbar-thumb { background: rgba(227, 198, 141, .22); border-radius: 8px; }
+
+.panel__sub {
+  margin: 28px 0 12px;
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+
+/* ── table of contents ── */
+
+.toc { display: flex; flex-direction: column; gap: 2px; }
+
+.toc__item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 9px;
+  text-align: left;
+  transition: background .2s, color .2s;
+}
+.toc__item:hover { background: rgba(227, 198, 141, .1); }
+.toc__item.is-cur { background: rgba(169, 118, 47, .2); }
+
+.toc__name {
+  flex: 1 1 auto;
+  font-family: var(--ff-display);
+  font-size: .96rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  color: var(--paper);
+}
+.toc__meta { font-size: .66rem; letter-spacing: .1em; color: var(--txt-dim); white-space: nowrap; }
+.toc__dots { flex: 1 1 auto; border-bottom: 1px dotted rgba(227, 198, 141, .28); transform: translateY(-3px); }
+
+
+/* the "All pages" thumbnail grid was removed — the contents list is the way
+   around the book */
+
+
+/* ══════════════════  SEARCH  ══════════════════ */
+
+.search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search__field svg {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+  pointer-events: none;
+}
+.search__field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border-radius: 10px;
+  font-family: var(--ff-body);
+  font-size: .88rem;
+  color: var(--paper);
+  background: rgba(233, 228, 219, .06);
+  border: 1px solid var(--glass-brd);
+  outline: none;
+  transition: border-color .25s, background .25s;
+}
+.search__field input::placeholder { color: rgba(168, 179, 170, .7); }
+.search__field input:focus { border-color: var(--gold); background: rgba(233, 228, 219, .1); }
+.search__field input::-webkit-search-cancel-button { filter: invert(.7); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 4px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: .72rem;
+  letter-spacing: .03em;
+  color: var(--txt-dim);
+  background: rgba(233, 228, 219, .05);
+  border: 1px solid rgba(227, 198, 141, .18);
+  transition: all .22s;
+}
+.chip:hover { color: var(--paper); border-color: rgba(227, 198, 141, .4); }
+.chip.is-on { color: #14261e; background: var(--gold-pale); border-color: var(--gold-pale); font-weight: 500; }
+
+.search__meta {
+  margin: 16px 0 8px;
+  font-size: .66rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  min-height: 1em;
+}
+
+.results { display: flex; flex-direction: column; gap: 2px; }
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 9px;
+  text-align: left;
+  transition: background .2s;
+}
+.result:hover { background: rgba(227, 198, 141, .1); }
+
+.result__main { flex: 1 1 auto; min-width: 0; }
+.result__name {
+  display: block;
+  font-size: .84rem;
+  font-weight: 500;
+  color: var(--paper);
+  line-height: 1.3;
+}
+.result__name mark {
+  background: rgba(201, 154, 78, .34);
+  color: #fff3dd;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.result__sub {
+  display: block;
+  margin-top: 3px;
+  font-size: .66rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--txt-dim);
+}
+.result__price {
+  flex: 0 0 auto;
+  font-size: .84rem;
+  font-weight: 500;
+  color: var(--gold-pale);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  position: relative;
+  display: inline-block;
+}
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dot--veg    { color: #3f9b47; }
+.dot--nonveg { color: #cf2027; }
+
+.badge-chef {
+  flex: 0 0 auto;
+  font-size: .58rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  border: 1px solid rgba(201, 154, 78, .4);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* stands in for the diet chip row — this kitchen is entirely vegetarian */
+.pureveg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 2px;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--txt-dim);
+}
+
+/* the printed menu blurbs the photographed dishes — worth searching, so
+   they are shown clamped to two lines rather than dropped */
+.result__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: .68rem;
+  line-height: 1.45;
+  color: var(--txt-dim);
+}
+.result__desc mark {
+  background: rgba(201, 154, 78, .22);
+  color: var(--paper);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.empty {
+  padding: 40px 10px;
+  text-align: center;
+  font-size: .82rem;
+  color: var(--txt-dim);
+  line-height: 1.7;
+}
+
+
+/* ══════════════════  RESPONSIVE  ══════════════════ */
+
+@media (max-width: 900px) {
+  .btn span { display: none; }
+  .btn { padding: 0; width: 38px; justify-content: center; }
+}
+
+/* Menu and Search are for phones only, and "phone" means a touch device —
+   not merely a narrow desktop window, where the keyboard still reaches them. */
+@media (max-width: 680px) and (pointer: coarse) {
+  .btn.btn--phone {
+    display: inline-flex;
+    width: auto;
+    height: 34px;
+    padding: 0 13px;
+    font-size: .72rem;
+    background: rgba(11, 21, 17, .62);
+  }
+  /* the 900px rule above collapses .btn to an icon-only circle; the label is
+     the whole point here, so put it back */
+  .btn.btn--phone span { display: inline; }
+  .btn.btn--phone svg { width: 15px; height: 15px; }
+}
+
+@media (max-width: 680px) {
+  /* A phone is width-limited: an A4 page can never be wider than the screen,
+     so that is what caps the book. Give the edge stacks the bare minimum and
+     hand every other pixel to the page. */
+  :root { --edge-room: 6px; }
+
+  /* Reserve the button row, then centre the book in what is left — otherwise
+     it centres against the whole window and sits low under the buttons. */
+  .viewport { padding-top: 54px; }
+  .book-stage { padding-top: 0; padding-bottom: 0; }
+
+  .pager {
+    width: 34px;
+    height: 34px;
+    margin-top: -17px;
+  }
+  .pager--prev { left: 4px; }
+  .pager--next { right: 4px; }
+  .pager svg { width: 17px; height: 17px; }
+
+  .tool { width: 34px; height: 34px; }
+  .tool svg { width: 18px; height: 18px; }
+
+  .topbar { gap: 6px; padding: 10px; }
+  .tbtn { width: 34px; height: 34px; }
+  .tbtn svg { width: 16px; height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

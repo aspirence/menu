@@ -1,0 +1,29 @@
+# ─────────────────────────── source artwork ───────────────────────────
+# The print PDFs the cards are rendered from. Both are past GitHub's hard
+# 100 MB per-file limit, so they cannot be pushed on a normal remote.
+#
+# They are only needed to RE-RENDER a card (python build/build.py). The
+# rendered output in each card's assets/pages/ IS committed, so a fresh clone
+# runs and serves all three menus without them. Keep them alongside the repo
+# if you need to rebuild; drop them back in under these exact names.
+scorpio-club/Menu design - FINAL.pdf
+Jugnu-menu/Jugnu Menu.pdf
+
+# Sonam's source PDF is only 1 MB, so it stays in the repo.
+
+# ─────────────────────────── history ───────────────────────────
+# The Scorpio card used to be its own repo (aspirence/menubook). Its .git was
+# moved aside rather than deleted when the three cards were consolidated here.
+scorpio-club/.git-menubook/
+
+# ─────────────────────────── droppings ───────────────────────────
+node_modules/
+__pycache__/
+*.pyc
+
+.vscode/
+.idea/
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store

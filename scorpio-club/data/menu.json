@@ -1,0 +1,1352 @@
+{
+ "totalPages": 24,
+ "pages": [
+  {
+   "page": 1,
+   "kind": "divider",
+   "title": "FOOD & BEVERAGE MENU"
+  },
+  {
+   "page": 2,
+   "kind": "art",
+   "title": ""
+  },
+  {
+   "page": 3,
+   "kind": "info",
+   "title": "WELCOME DYNE @ SIX RESTAURANT"
+  },
+  {
+   "page": 4,
+   "kind": "divider",
+   "title": "BEVERAGES"
+  },
+  {
+   "page": 5,
+   "kind": "menu",
+   "title": "COLD BEVERAGES / HOT BEVERAGES"
+  },
+  {
+   "page": 6,
+   "kind": "divider",
+   "title": "CONTINENTAL & PAN ASIAN FOOD"
+  },
+  {
+   "page": 7,
+   "kind": "menu",
+   "title": "PAN ASIAN / CONTINENTAL"
+  },
+  {
+   "page": 8,
+   "kind": "divider",
+   "title": "APPETIZERS"
+  },
+  {
+   "page": 9,
+   "kind": "menu",
+   "title": "APPETIZERS"
+  },
+  {
+   "page": 10,
+   "kind": "divider",
+   "title": "SOUPS"
+  },
+  {
+   "page": 11,
+   "kind": "menu",
+   "title": "SOUPS"
+  },
+  {
+   "page": 12,
+   "kind": "divider",
+   "title": "SALADS & SIDES"
+  },
+  {
+   "page": 13,
+   "kind": "menu",
+   "title": "CURD / SALADS"
+  },
+  {
+   "page": 14,
+   "kind": "divider",
+   "title": "MAIN COURSE"
+  },
+  {
+   "page": 15,
+   "kind": "menu",
+   "title": "MAIN COURSE"
+  },
+  {
+   "page": 16,
+   "kind": "divider",
+   "title": "BREADS, RICE & BIRYANI"
+  },
+  {
+   "page": 17,
+   "kind": "menu",
+   "title": "RICE / BIRYANI / BREADS"
+  },
+  {
+   "page": 18,
+   "kind": "divider",
+   "title": "DESSERTS"
+  },
+  {
+   "page": 19,
+   "kind": "menu",
+   "title": "DESSERTS"
+  },
+  {
+   "page": 20,
+   "kind": "divider",
+   "title": "BREAKFAST"
+  },
+  {
+   "page": 21,
+   "kind": "menu",
+   "title": "BREAKFAST"
+  },
+  {
+   "page": 22,
+   "kind": "art",
+   "title": ""
+  },
+  {
+   "page": 23,
+   "kind": "divider",
+   "title": "THANK YOU"
+  },
+  {
+   "page": 24,
+   "kind": "divider",
+   "title": "FOR RESERVATIONS & PRIVATE DINING"
+  }
+ ],
+ "sections": [
+  {
+   "title": "COLD BEVERAGES",
+   "page": 5,
+   "items": [
+    {
+     "name": "VIRGIN MOJITO",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "BLUE LAGOON",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "LEMON ICE TEA",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "FRESH LIME SODA",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MANGO SMOOTHIE",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "STRAWBERRY SMOOTHIE",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHOCOLATE MILK SHAKE",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "BANANA MILK SHAKE",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "OREO MILK SHAKE",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "COLD COFFEE WITH ICE CREAM",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "RED BULL",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "SOFT DRINKS (CAN)",
+     "price": "99",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "JUICES (BY GLASS)",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MINERAL WATER",
+     "price": "MRP",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "HOT BEVERAGES",
+   "page": 5,
+   "items": [
+    {
+     "name": "MASALA TEA",
+     "price": "79",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "REGULAR COFFEE",
+     "price": "79",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "LEMON TEA",
+     "price": "79",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "GREEN TEA",
+     "price": "79",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "PAN ASIAN",
+   "page": 7,
+   "items": [
+    {
+     "name": "THAI GREEN CURRY",
+     "price": "499",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEGETABLE SWEET & SOUR",
+     "price": "499",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHILLY GRAVY (PANEER OR TOFU)",
+     "price": "499",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEG MANCHURIAN GRAVY",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "NOODLES (VEG, CHILLY GARLIC)",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "SINGAPORE NOODLES",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEGETABLE FRIED RICE",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "GRILLED FISH IN LEMON BUTTER SAUCE",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "GINGER LEMON CHICKEN",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHILLY CHICKEN GRAVY",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "NOODLES (CHICKEN N EGG)",
+     "price": "549",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN FRIED RICE",
+     "price": "549",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "CONTINENTAL",
+   "page": 7,
+   "items": [
+    {
+     "name": "VEG SANDWICH (PLAIN & GRILLED)",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHEESE CHILLY TOAST",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MARGHERITA PIZZA",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEG FARMHOUSE PIZZA",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "PENNE ALFREDO PASTA",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "PENNE ARRABBIATA PASTA",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "SAUTE VEGETABLE",
+     "price": "499",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN GRILLED SANDWICH",
+     "price": "299",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "BBQ CHICKEN PIZZA",
+     "price": "499",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "APPETIZERS",
+   "page": 9,
+   "items": [
+    {
+     "name": "TANDOORI VEG PLATTER",
+     "price": "649",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PANEER TIKKA TIRANGA",
+     "price": "499",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PANEER TIKKA (MASALA OR MALAI)",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MUSHROOM TIKKA",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "SOYA CHAAP TIKKA",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MUSHROOM KE GALAWAT",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "DAHI KE KEBAB",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "HARA BHARA KEBAB",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PANEER PAKODA",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "ASSORTED PAKODA",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "POTATO FRENCH FRIES",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PANEER 65",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHILLY PANEER DRY",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CORN SALT N PEPPER",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEG SALT N PEPPER",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "HONEY CHILLI POTATO",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "STEAMED MOMOS",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEG SPRING ROLLS",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CIGAR ROLLS",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHEESE BALLS",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEG CUTLETS",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "TANDOORI NON-VEG PLATTER",
+     "price": "799",
+     "veg": false,
+     "nonveg": true,
+     "chef": true
+    },
+    {
+     "name": "CHICKEN TANGRI KEBAB",
+     "price": "649",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "MUTTON SEEKH KEBAB",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "MUTTON GALOUTI KEBAB",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": true
+    },
+    {
+     "name": "TANDOORI CHICKEN",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": true
+    },
+    {
+     "name": "CHICKEN TIKKA (MASALA OR AFGHANI)",
+     "price": "499",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "MAHI KA TIKKA",
+     "price": "499",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "AMRITSARI FISH",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "FISH FINGER",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHILLY CHICKEN DRY",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "DRUMS OF HEAVEN",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CRUNCHY N JUICY CHICKEN",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN GALOUTI KEBAB",
+     "price": "499",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "SOUPS",
+   "page": 11,
+   "items": [
+    {
+     "name": "CREAM OF TOMATO",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "SWEET CORN",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "HOT N SOUR",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEG MANCHOW",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "LEMON CORIANDER",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN HOT N SOUR",
+     "price": "249",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN MANCHOW",
+     "price": "249",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN LEMON CORIANDER",
+     "price": "249",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "SALADS",
+   "page": 13,
+   "items": [
+    {
+     "name": "FRESH GARDEN GREEN",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MEXICAN CORN",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEG KACHUMBER",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "SPROUTED LENTILS",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "ALOO CHANA CHAAT",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PAPAD MASALA",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MASALA PEANUT",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "CURD",
+   "page": 13,
+   "items": [
+    {
+     "name": "MIX VEG RAITA",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "BOONDI RAITA",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PINEAPPLE RAITA",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PLAIN DAHI",
+     "price": "119",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "MAIN COURSE",
+   "page": 15,
+   "items": [
+    {
+     "name": "HANDI PANEER",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "DHABA KADHAI PANEER",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "PANEER LABABDAR",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "SHAHI PANEER",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PANEER MAKHANWALA",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PANEER BHURJI",
+     "price": "499",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MUSHROOM DO PYAZA",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MATAR MUSHROOM",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MUSHROOM ROGANJOSH",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MALAI KOFTA",
+     "price": "449",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "DIWANI HANDI",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "DUM ALOO BANARASI",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "NARGISI KOFTA",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CORN PALAK",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MIXED VEGETABLE",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "HEENG DHANIA KE ALOO",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "ALOO GOBHI DRY",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "BAINGAN KA BHARTA",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "SARSON KA SAAG",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "SCORPIO DAL MAKHANI",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "TADKA WALI DAL (ARHAR)",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "DAL HANDI",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "DAL PANCHMEL",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "BHUNA GOSHT KALIMIRCH",
+     "price": "799",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "MUTTON CURRY HOME STYLE",
+     "price": "699",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "MUTTON ROGANJOSH",
+     "price": "699",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "BUTTER CHICKEN",
+     "price": "699",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN TIKKA MASALA",
+     "price": "699",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "LAGAN KA MURGH",
+     "price": "649",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN KALIMIRCH",
+     "price": "649",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN MASALA",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN CURRY HOME STYLE",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHICKEN KADHAI",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "MUSTARD FISH CURRY (BONELESS)",
+     "price": "599",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "EGG CURRY",
+     "price": "299",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "RICE",
+   "page": 17,
+   "items": [
+    {
+     "name": "PLAIN RICE",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "JEERA RICE",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MATAR PULAO",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "KASHMIRI PULAO",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "VEGETABLE PULAO",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "BREADS",
+   "page": 17,
+   "items": [
+    {
+     "name": "TAWA ROTI",
+     "price": "29",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "TANDOORI ROTI",
+     "price": "49",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MISSI ROTI",
+     "price": "69",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "LACHHA PARATHA",
+     "price": "79",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "NAAN (PLAIN, BUTTER)",
+     "price": "89",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "GARLIC NAAN",
+     "price": "99",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "KULCHA (ALOO, PANEER, ONION, MIX)",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "BIRYANI",
+   "page": 17,
+   "items": [
+    {
+     "name": "VEG DUM BIRYANI",
+     "price": "499",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MURGH DUM BIRYANI",
+     "price": "649",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "DUM GOSHT BIRYANI",
+     "price": "799",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "EGG BIRYANI",
+     "price": "499",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "DESSERTS",
+   "page": 19,
+   "items": [
+    {
+     "name": "GULAB JAMUN",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MOONG DAL HALWA",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "KESARIA IMARTI & RABRI",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "PHIRNI",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "GAJAR KA HALWA",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": true
+    },
+    {
+     "name": "SHAHI TUKDA",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHOICE OF ICE CREAMS",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    }
+   ]
+  },
+  {
+   "title": "BREAKFAST",
+   "page": 21,
+   "items": [
+    {
+     "name": "BUFFET BREAKFAST",
+     "price": "599",
+     "veg": true,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "CHOLE BHATURE WITH CURD & PICKLE",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "IDLI WITH SAMBHAR & CHUTNEY",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MASALA UTTAPAM WITH SAMBHAR & CHUTNEY",
+     "price": "399",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "POORI BHAJI WITH CURD & PICKLE",
+     "price": "349",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "MASALA POHA WITH SEV",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "BESAN KA CHILA WITH CHUTNEY",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "ALOO PARATHA WITH CURD & PICKLE (2 PCS)",
+     "price": "299",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHOICES OF FRESH FRUITS",
+     "price": "199",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHOICES OF BREAD & TOAST (BUTTER OR JAM)",
+     "price": "149",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "CHOICES OF CEREALS (CHOCOS OR CORNFLAKES)",
+     "price": "249",
+     "veg": true,
+     "nonveg": false,
+     "chef": false
+    },
+    {
+     "name": "EGGS TO ORDER (BOILED)",
+     "price": "199",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    },
+    {
+     "name": "EGGS TO ORDER (OMELETTE)",
+     "price": "249",
+     "veg": false,
+     "nonveg": true,
+     "chef": false
+    }
+   ]
+  }
+ ]
+}

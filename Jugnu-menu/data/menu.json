@@ -1,0 +1,1357 @@
+{
+ "totalPages": 30,
+ "pages": [
+  {
+   "page": 1,
+   "kind": "divider",
+   "title": "INDIAN CUISINE · FINE DINING • BAR • TANDOOR"
+  },
+  {
+   "page": 2,
+   "kind": "art",
+   "title": ""
+  },
+  {
+   "page": 3,
+   "kind": "info",
+   "title": ""
+  },
+  {
+   "page": 4,
+   "kind": "divider",
+   "title": "FIRST LIGHT · ENTRÉES"
+  },
+  {
+   "page": 5,
+   "kind": "menu",
+   "title": "FIRST LIGHT · ENTRÉES"
+  },
+  {
+   "page": 6,
+   "kind": "divider",
+   "title": "FLAMES OF THE TANDOOR"
+  },
+  {
+   "page": 7,
+   "kind": "menu",
+   "title": "FLAMES OF THE TANDOOR"
+  },
+  {
+   "page": 8,
+   "kind": "divider",
+   "title": "INDO CHINESE"
+  },
+  {
+   "page": 9,
+   "kind": "menu",
+   "title": "INDO CHINESE"
+  },
+  {
+   "page": 10,
+   "kind": "divider",
+   "title": "ROYAL VEGETARIAN · CURRIES"
+  },
+  {
+   "page": 11,
+   "kind": "menu",
+   "title": "ROYAL VEGETARIAN · CURRIES"
+  },
+  {
+   "page": 12,
+   "kind": "menu",
+   "title": "ROYAL VEGETARIAN · CURRIES"
+  },
+  {
+   "page": 13,
+   "kind": "menu",
+   "title": "ROYAL VEGETARIAN · CURRIES"
+  },
+  {
+   "page": 14,
+   "kind": "divider",
+   "title": "ROYAL CHICKEN · CURRIES"
+  },
+  {
+   "page": 15,
+   "kind": "menu",
+   "title": "ROYAL CHICKEN · CURRIES"
+  },
+  {
+   "page": 16,
+   "kind": "divider",
+   "title": "NON -VEGETARIAN · (SEAFOOD, GOAT, LAMB & BEEF)"
+  },
+  {
+   "page": 17,
+   "kind": "menu",
+   "title": "SEAFOOD (I)"
+  },
+  {
+   "page": 18,
+   "kind": "menu",
+   "title": "GOAT"
+  },
+  {
+   "page": 19,
+   "kind": "menu",
+   "title": "LAMB & BEEF"
+  },
+  {
+   "page": 20,
+   "kind": "divider",
+   "title": "BIRYANI & RICE"
+  },
+  {
+   "page": 21,
+   "kind": "menu",
+   "title": "BIRYANI & RICE"
+  },
+  {
+   "page": 22,
+   "kind": "divider",
+   "title": "SIDES AND COLD · BEVERAGES"
+  },
+  {
+   "page": 23,
+   "kind": "menu",
+   "title": "SIDES · COLD BEVERAGES"
+  },
+  {
+   "page": 24,
+   "kind": "divider",
+   "title": "ARTISAN BREADS"
+  },
+  {
+   "page": 25,
+   "kind": "menu",
+   "title": "ARTISAN BREADS"
+  },
+  {
+   "page": 26,
+   "kind": "divider",
+   "title": "KID’S MENU"
+  },
+  {
+   "page": 27,
+   "kind": "menu",
+   "title": "KIDS’ MENU"
+  },
+  {
+   "page": 28,
+   "kind": "divider",
+   "title": "OUR BANQUETS"
+  },
+  {
+   "page": 29,
+   "kind": "menu",
+   "title": "OUR BANQUETS · SWEET ENDINGS"
+  },
+  {
+   "page": 30,
+   "kind": "divider",
+   "title": "SHARE YOUR EXPIRENCE"
+  }
+ ],
+ "sections": [
+  {
+   "title": "FIRST LIGHT · ENTRÉES",
+   "page": 5,
+   "items": [
+    {
+     "name": "Royal Samosa (2pc)",
+     "desc": "Golden, crisp pastry parcels hand-folded and filled with lightly spiced potato and green peas, served with tangy tamarind and mint chutney",
+     "price": "$11.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Hara Bhara Kebab (4pc)",
+     "desc": "Pan-seared patties of spinach, green peas, French beans and potato bound with warm aromatics, finished with a lightly crisp golden crust",
+     "price": "$12.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Crispy Onion Bhaji (4pc)",
+     "desc": "Thinly sliced onion folded through a spiced gram flour batter and deep fried until deeply golden and shatteringly crisp",
+     "price": "$11.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Spring Roll (4pc)",
+     "desc": "Shredded cabbage, carrot, capsicum and spring onion rolled tight in a thin wrapper and fried until golden and crackling",
+     "price": "$11.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Pani Puri Shots (6pc)",
+     "desc": "Bite-sized crisp puri shells filled to order with tangy spiced water and a spiced chickpea and potato filling",
+     "price": "$10.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Dahi Puri (6pc)",
+     "desc": "Crisp puri shells layered with whipped yoghurt, sweet and tangy chutneys, and finished with crunchy sev and fresh coriander",
+     "price": "$12.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Paneer Pakora (4pc)",
+     "desc": "Soft cottage cheese cubes dipped in a spiced gram flour batter and fried to a delicately crisp, golden finish",
+     "price": "$14.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Creamy Dahi Bhalle (2pc)",
+     "desc": "Soft, pillowy lentil dumplings soaked in whipped yoghurt and layered with sweet tamarind and tangy green chutneys",
+     "price": "$13.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Delhi Street Chaat",
+     "desc": "A lively medley of crispy bites, boiled potato and chickpeas tossed with tangy chutneys and whipped yoghurt",
+     "price": "$13.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Avocado Burrata Chaat",
+     "desc": "Creamy avocado and burrata cheese brought together with classic chaat chutneys, fresh herbs and a hint of spice",
+     "price": "$13.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Veg Platter for Two",
+     "desc": "A generous shared plate bringing together our samosa, hara bhara kebab and spring roll — the perfect way to start",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "FLAMES OF THE TANDOOR",
+   "page": 7,
+   "items": [
+    {
+     "name": "Royal Paneer Tikka (4pc)",
+     "desc": "Marinated paneer skewers chargrilled in the tandoor until lightly charred and smoky on the outside, soft within",
+     "price": "$15.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Smoky Soya Chaap",
+     "desc": "Soya chaap marinated in warm spices and chargrilled over open flame for a deep, smoky char",
+     "price": "$14.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Smoky Malai Chaap",
+     "desc": "Soya chaap marinated in a creamy, mildly spiced malai marinade and chargrilled to a smoky finish",
+     "price": "$14.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Tandoori Chicken Tikka (4pc)",
+     "desc": "Chicken marinated overnight in yoghurt and warm spices, chargrilled in the tandoor until juicy and lightly smoky",
+     "price": "$16.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Afghani Chicken Tikka (4pc)",
+     "desc": "Chicken marinated in a creamy, mildly spiced Afghani-style marinade and chargrilled to a tender, smoky finish",
+     "price": "$16.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Paper Crust Chicken Tikka (4pc)",
+     "desc": "Chicken tikka coated in a delicate, crisp paper-thin crust, chargrilled for a unique textured bite",
+     "price": "$16.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Smoky Lamb Cutlets (2pc / 4pc)",
+     "desc": "Lamb cutlets marinated in smoky tandoor spices and chargrilled until tender with a deeply charred edge",
+     "price": "$16.90 / 29.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Lamb Seekh Kebab (4pc)",
+     "desc": "Minced meat skewers hand-seasoned with warm spices and chargrilled over open flame until smoky and tender",
+     "price": "$16.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Fried Amritsari Fish Bites (6pc)",
+     "desc": "Crispy battered fish bites cooked Amritsari-style, golden and crunchy on the outside, flaky within",
+     "price": "$16.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Jugnu Non-Veg Platter for Two",
+     "desc": "A generous shared plate of chicken tikka, fish bites and afghani chicken tikka, straight from the tandoor",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Tandoori Chicken",
+     "desc": "Tandoori chicken: chicken marinated in spiced yogurt (garlic, ginger, tandoori masala, chili, lemon), then roasted or grilled hot until charred and juicy.",
+     "price": "Half $16.90 | Full $25.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "INDO CHINESE",
+   "page": 9,
+   "items": [
+    {
+     "name": "Fiery Chilli Chicken",
+     "desc": "Wok-tossed chicken in a fiery chilli garlic sauce, bold, punchy and packed with heat",
+     "price": "$17.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Fiery Chilli Paneer",
+     "desc": "Paneer wok-tossed in a spicy chilli garlic sauce alongside chicken for a hearty, bold combination",
+     "price": "$16.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Veg Manchurian Delight",
+     "desc": "Crispy vegetable dumplings tossed through a tangy, garlicky Manchurian sauce, a firm Indo-Chinese favourite",
+     "price": "$15.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Honey Glazed Cauliflower",
+     "desc": "Crispy fried cauliflower florets tossed in a sweet and sticky honey glaze with a hint of chilli",
+     "price": "$15.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Wok Hakka Noodles",
+     "desc": "Stir-fried noodles tossed with fresh vegetables in a light, savoury soy sauce, wok-fired for smoky depth",
+     "price": "$15.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Garlic Chilli Prawn (8pc)",
+     "desc": "Plump prawns wok-tossed in a punchy garlic chilli sauce, quick- fired for a smoky, spicy finish",
+     "price": "$19.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Wok Tossed Chicken 65",
+     "desc": "Crispy fried chicken tossed through curry leaves, garlic and spices, a South Indian Chinese-style favourite",
+     "price": "$17.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Fiery Veggie Fried Rice",
+     "desc": "Wok-fried rice tossed with fresh vegetables and a fiery house seasoning, smoky and full of flavour",
+     "price": "$16.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Fiery Non-Veg Fried Rice",
+     "desc": "Wok-fried rice tossed with chicken and a fiery house seasoning, smoky, spiced and satisfying",
+     "price": "$17.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "ROYAL VEGETARIAN · CURRIES",
+   "page": 11,
+   "items": [
+    {
+     "name": "Paneer Tikka Masala",
+     "desc": "Chargrilled paneer simmered slowly in a rich, buttery tomato masala rounded out with warm, fragrant spices",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Paneer Bhurji",
+     "desc": "Fresh cottage cheese scrambled with chopped onion, tomato, capsicum, aromatic Indian spices and finished with a touch of fresh cream.",
+     "price": "$20.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": true,
+     "df": false
+    },
+    {
+     "name": "Kadhai Paneer",
+     "desc": "Paneer and capsicum tossed through a bold, freshly pounded kadhai spice blend for a robust, home-style finish",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Palak Paneer",
+     "desc": "Soft cottage cheese cubes simmered through a silky, slow-cooked spinach puree seasoned with warm ginger and garlic",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mutter Paneer",
+     "desc": "Paneer and sweet green peas gently simmered in a light, home-style tomato gravy with everyday spices",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Paneer Lababdar",
+     "desc": "Paneer simmered in a velvety tomato and cream gravy, richer and more indulgent than a classic butter masala",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "ROYAL VEGETARIAN · CURRIES",
+   "page": 12,
+   "items": [
+    {
+     "name": "Shahi Paneer",
+     "desc": "Paneer simmered in a rich, royal cashew and cream gravy fit for a feast, mildly spiced and indulgent",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "24-Hours Daal Makhani",
+     "desc": "Whole black lentils and kidney beans slow-cooked for 24 hours with butter, cream and aromatic spices for a rich, velvety flavour.",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": true,
+     "df": false
+    },
+    {
+     "name": "Dal Tadka",
+     "desc": "Yellow lentils simmered until soft and tempered with sizzling cumin, garlic and dried red chilli",
+     "price": "$18.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": true
+    },
+    {
+     "name": "Mix Vegetable",
+     "desc": "A seasonal mix of vegetables simmered together in a lightly spiced, everyday curry sauce",
+     "price": "$17.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Aloo Gobhi",
+     "desc": "Potato and cauliflower cooked slowly with turmeric and classic spices until tender and lightly golden",
+     "price": "$17.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "ROYAL VEGETARIAN · CURRIES",
+   "page": 13,
+   "items": [
+    {
+     "name": "Malai Kofta Makhani",
+     "desc": "Delicate vegetable and paneer dumplings simmered in a rich, creamy cashew and cream sauce",
+     "price": "$18.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Veg Korma",
+     "desc": "Mixed vegetables simmered in a mild, fragrant cashew and coconut korma sauce, gently spiced and comforting",
+     "price": "$18.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Chana Masala",
+     "desc": "Chickpeas simmered in a spiced onion and tomato gravy, a beloved classic full of warm, earthy flavour",
+     "price": "$17.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Punjabi Eggplant Masala",
+     "desc": "Baby eggplant cooked with onion, tomato, capsicum, coriander and traditional Punjabi spices in a rich home-style masala.",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": true,
+     "df": true
+    },
+    {
+     "name": "Tava Soya Chaap",
+     "desc": "Chargrilled soya chaap tossed on hot tawa with onions, capsicum, tomatoes, aromatic Indian spices, butter and fresh coriander.",
+     "price": "$20.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mushroom Mutter Malai Methi",
+     "desc": "Mushroom and green peas simmered in a creamy, fenugreek-scented sauce with a subtle, comforting sweetness",
+     "price": "$19.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Palak Kofta",
+     "desc": "Delicate spinach dumplings served in a light, creamy gravy, gently spiced for a mellow finish",
+     "price": "$18.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "ROYAL CHICKEN · CURRIES",
+   "page": 15,
+   "items": [
+    {
+     "name": "Chicken Tikka Masala",
+     "desc": "Tender chargrilled chicken tikka simmered in a rich, spiced masala sauce with capsicum, onion and cream",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Butter Chicken",
+     "desc": "Tender chicken in a creamy tomato-butter gravy, lightly spiced with garam masala and fenugreek.",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": false
+    },
+    {
+     "name": "Mango Chicken",
+     "desc": "Boneless chicken simmered in a mildly spiced gravy fused with sweet, fragrant mango for a delicate finish",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": false
+    },
+    {
+     "name": "Chicken Vindaloo",
+     "desc": "Boneless chicken marinated in bold spices and slow-cooked in a fiery, tangy Goan-style vinegar sauce",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": false
+    },
+    {
+     "name": "Chicken Hariyali",
+     "desc": "Punjab-style chicken simmered with fresh spinach puree, aromatic spices and cream for a vibrant green curry",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": false
+    },
+    {
+     "name": "Chicken Korma",
+     "desc": "Chicken simmered in a mild, silky sauce built on roasted cashews, warm spices and fresh cream",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Chicken Madras",
+     "desc": "Chicken simmered with roasted mustard seeds, curry leaves, coconut and fresh coriander in a South Indian style gravy",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Chicken Chettinad",
+     "desc": "Tamil Nadu style chicken simmered with dried red chilli, cracked black pepper and coconut milk, bold and aromatic",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Chicken Curry Home Style",
+     "desc": "Our Chef’s own home-style recipe with fenugreek leaves, garam masala and fresh coriander, rustic and full-flavoured",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Kadai Chicken",
+     "desc": "Chicken tossed through onion, tomato and capsicum in a bold, freshly pounded Kadai spice sauce",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "SEAFOOD (I)",
+   "page": 17,
+   "items": [
+    {
+     "name": "Prawn Malabar",
+     "desc": "Shelled prawns gently simmered in fragrant coconut milk with delicate South Indian coastal spices",
+     "price": "$24.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Prawn Butter Masala",
+     "desc": "Prawns simmered in a rich onion and tomato sauce, finished with cream and butter for a silky, indulgent curry",
+     "price": "$24.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Goan Fish Curry",
+     "desc": "Fresh fish fillet simmered in a spiced Goan tomato sauce with a dash of tamarind and coconut cream",
+     "price": "$24.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Kadai Fish",
+     "desc": "Fish fillet tossed through onion, tomato and capsicum in our Chef’s special bold Kadai spice Sauce",
+     "price": "$25.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Fish Masala Andhra Style",
+     "desc": "Our Chef’s signature seafood preparation from his hometown in Andhra Pradesh, bold, tangy and richly spiced",
+     "price": "$25.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "GOAT",
+   "page": 18,
+   "items": [
+    {
+     "name": "Goat Curry",
+     "desc": "",
+     "price": "$24.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": true
+    },
+    {
+     "name": "Goat Bhuna",
+     "desc": "",
+     "price": "$24.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": true
+    },
+    {
+     "name": "Goat Saag",
+     "desc": "",
+     "price": "$24.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": true
+    }
+   ]
+  },
+  {
+   "title": "LAMB & BEEF",
+   "page": 19,
+   "items": [
+    {
+     "name": "Lamb/ Beef Vindaloo",
+     "desc": "",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": true
+    },
+    {
+     "name": "Lamb/ Beef Rogan Josh",
+     "desc": "",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": true
+    },
+    {
+     "name": "Lamb/ Beef Korma",
+     "desc": "",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": true
+    },
+    {
+     "name": "Lamb/ Beef Bhuna",
+     "desc": "",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Railway Lamb/ Beef",
+     "desc": "",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Lamb/ Beef Madras",
+     "desc": "",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": true,
+     "df": true
+    },
+    {
+     "name": "Lamb/ Beef Saag",
+     "desc": "",
+     "price": "$23.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "BIRYANI & RICE",
+   "page": 21,
+   "items": [
+    {
+     "name": "Plain Rice / Zeera Rice",
+     "desc": "",
+     "price": "$4.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Saffron Rice",
+     "desc": "",
+     "price": "$5.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Coconut Rice",
+     "desc": "",
+     "price": "$5.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Vegetable Biryani",
+     "desc": "",
+     "price": "$20.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Chicken Biryani",
+     "desc": "",
+     "price": "$22.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Lamb, Beef or Goat Biryani",
+     "desc": "",
+     "price": "$24.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "SIDES · COLD BEVERAGES",
+   "page": 23,
+   "items": [
+    {
+     "name": "Roasted Papad (4pc)",
+     "desc": "Crispy roasted lentil wafers, light and crackly, perfect alongside any curry",
+     "price": "$4.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mixed Raita",
+     "desc": "Cooling whipped yoghurt folded through mixed vegetables, a refreshing accompaniment to spiced dishes",
+     "price": "$5.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Pineapple Raita",
+     "desc": "Soft self-raised clay oven bread brushed generously with melted butter straight from the tandoor",
+     "price": "$6.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mixed Pickle",
+     "desc": "A tangy, spiced Indian pickle medley, bold and punchy in every bite",
+     "price": "$2.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mango Chutney",
+     "desc": "A sweet and tangy mango chutney, slow-cooked to a glossy, syrupy finish",
+     "price": "$2.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Onion Salad",
+     "desc": "Thinly sliced onion with a squeeze of fresh lemon and a touch of chilli",
+     "price": "$4.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Green Salad",
+     "desc": "A fresh, crisp seasonal salad, light and clean alongside richer dishes",
+     "price": "$6.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mint Sauce",
+     "desc": "A fresh mint and yoghurt dip, cooling and herbaceous",
+     "price": "$1.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mango Lassi / Sweet Lassi / Salted Lassi",
+     "desc": "Crispy roasted lentil wafers, light and crackly, perfect alongside any curry",
+     "price": "$5.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Can of Soft Drink",
+     "desc": "Coke / Coke No Sugar / Fanta / Sprite",
+     "price": "$3.50",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "ARTISAN BREADS",
+   "page": 25,
+   "items": [
+    {
+     "name": "Tandoori Roti",
+     "desc": "A whole wheat flatbread cooked fresh in the clay tandoor until lightly charred and puffed",
+     "price": "$3.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Plain Naan",
+     "desc": "Soft, pillowy self-raised bread baked fresh to order in the clay oven",
+     "price": "$4.50",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Butter Naan",
+     "desc": "Soft self-raised clay oven bread brushed generously with melted butter straight from the tandoor",
+     "price": "$4.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Garlic Naan",
+     "desc": "Clay oven bread topped with roasted garlic and fresh coriander for a fragrant, savoury finish",
+     "price": "$5.50",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Stuff Cheese Naan",
+     "desc": "Naan stuffed with generous, gooey melted cheese and baked until golden in the clay oven",
+     "price": "$5.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Cheese Garlic Naan",
+     "desc": "Naan stuffed with melted cheese and topped with roasted garlic for a rich, indulgent bite",
+     "price": "$6.50",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Lacha Prantha",
+     "desc": "A layered, flaky whole wheat flatbread with a delicate crisp texture, cooked fresh to order",
+     "price": "$6.50",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Peshawari Naan",
+     "desc": "Naan stuffed with coconut, almonds, sultana and cashew for a subtly sweet, nutty finish",
+     "price": "$6.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Keema Naan",
+     "desc": "Naan stuffed with spiced minced meat, baked fresh in the clay oven until golden",
+     "price": "$7.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Missi Roti",
+     "desc": "A rustic gram flour flatbread seasoned with warm spices, cooked fresh in the tandoor",
+     "price": "$4.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Onion Chilli Missi Roti",
+     "desc": "Gram flour flatbread packed with onion and green chilli, cooked fresh for a punchy, savoury bite",
+     "price": "$5.50",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "KIDS’ MENU",
+   "page": 27,
+   "items": [
+    {
+     "name": "Chicken Nuggets & Chips",
+     "desc": "",
+     "price": "$12.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Butter Chicken & Rice",
+     "desc": "",
+     "price": "$16.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Mango Chicken & Rice",
+     "desc": "",
+     "price": "$16.90",
+     "veg": false,
+     "nonveg": true,
+     "gf": true,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Vegetable Makhani with Rice",
+     "desc": "",
+     "price": "$17.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": true,
+     "nf": false,
+     "df": false
+    }
+   ]
+  },
+  {
+   "title": "OUR BANQUETS · SWEET ENDINGS",
+   "page": 29,
+   "items": [
+    {
+     "name": "Jugnu Classic",
+     "desc": "",
+     "price": "$50.00 Per Person",
+     "veg": true,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Jugnu Signature",
+     "desc": "",
+     "price": "$65.00 Per Person",
+     "veg": true,
+     "nonveg": true,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Gulab Jamun (2pc)",
+     "desc": "",
+     "price": "$7.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Saffron Ras Malai",
+     "desc": "",
+     "price": "$9.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Kulfi Mango, Pista or Paan",
+     "desc": "",
+     "price": "$8.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    },
+    {
+     "name": "Gajar Ka Halwa",
+     "desc": "",
+     "price": "$9.90",
+     "veg": true,
+     "nonveg": false,
+     "gf": false,
+     "nf": false,
+     "df": false
+    }
+   ]
+  }
+ ]
+}
