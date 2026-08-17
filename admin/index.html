@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Platform · Admin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/viewer/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ════════════  SIGN IN / FIRST-RUN SETUP  ════════════ -->
+<section class="gate" id="gate" hidden>
+  <form class="gate__card" id="gateForm" autocomplete="on">
+    <div class="gate__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 6.6C10.6 5.6 8.9 5.1 7 5a.8.8 0 0 0-.8.8v10.4c0 .4.4.8.8.8 1.9.1 3.6.6 5 1.6 1.4-1 3.1-1.5 5-1.6a.8.8 0 0 0 .8-.8V5.8A.8.8 0 0 0 17 5c-1.9.1-3.6.6-5 1.6z"/>
+        <path d="M12 6.6v12"/>
+      </svg>
+    </div>
+    <h1 id="gateTitle">Sign in</h1>
+    <p class="gate__lead" id="gateLead">The menu platform administrator.</p>
+
+    <label class="field">
+      <span>Username</span>
+      <input id="gateUser" name="username" autocomplete="username" required minlength="3" spellcheck="false">
+    </label>
+
+    <label class="field">
+      <span>Password</span>
+      <!-- No minlength here. This same field is the sign-in box, and an
+           account created before the length floor existed must still be able
+           to type its own password. admin.js sets the floor only when the form
+           is in first-run setup mode, where a password is being created. -->
+      <input id="gatePass" name="password" type="password" autocomplete="current-password" required>
+    </label>
+
+    <label class="field" id="gateConfirmWrap" hidden>
+      <span>Confirm password</span>
+      <input id="gateConfirm" type="password" autocomplete="new-password" minlength="10">
+    </label>
+
+    <p class="msg msg--bad" id="gateError" hidden></p>
+    <button class="btn btn--primary btn--wide" id="gateSubmit" type="submit">Sign in</button>
+    <p class="gate__foot" id="gateFoot" hidden>
+      At least 10 characters — a short phrase like <em>two blue lanterns</em> is
+      stronger and easier to remember than a scrambled word.
+      <br><br>
+      This account is stored on this PC only. Keep the password somewhere safe —
+      there is no reset.
+    </p>
+  </form>
+</section>
+
+
+<!-- ════════════  THE PANEL  ════════════
+     Three columns. The rail is always there. The tray slides in only when a
+     project is open, and the rail gives up its labels to make room for it. -->
+<div class="shell" id="app" hidden>
+
+  <!-- ── rail ── -->
+  <nav class="rail" aria-label="Sections">
+    <a class="rail__brand" href="#/projects" title="Menu Platform">
+      <span class="rail__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 6.6C10.6 5.6 8.9 5.1 7 5a.8.8 0 0 0-.8.8v10.4c0 .4.4.8.8.8 1.9.1 3.6.6 5 1.6 1.4-1 3.1-1.5 5-1.6a.8.8 0 0 0 .8-.8V5.8A.8.8 0 0 0 17 5c-1.9.1-3.6.6-5 1.6z"/>
+          <path d="M12 6.6v12"/>
+        </svg>
+      </span>
+      <span class="rail__label">Menu Platform</span>
+    </a>
+
+    <div class="rail__group">
+      <button class="rail__item" data-tab="projects" title="Projects">
+        <span class="rail__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>
+          </svg>
+        </span>
+        <span class="rail__label">Projects</span>
+        <span class="rail__count" id="railCount"></span>
+      </button>
+
+      <button class="rail__item" data-tab="settings" title="Settings">
+        <span class="rail__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3.1"/>
+            <path d="M19.4 14.6a1.6 1.6 0 0 0 .33 1.77l.06.06a1.9 1.9 0 1 1-2.7 2.7l-.06-.06a1.6 1.6 0 0 0-1.77-.33 1.6 1.6 0 0 0-1 1.47v.17a1.9 1.9 0 0 1-3.8 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.33l-.06.06a1.9 1.9 0 1 1-2.7-2.7l.06-.06a1.6 1.6 0 0 0 .33-1.77 1.6 1.6 0 0 0-1.47-1H3.6a1.9 1.9 0 0 1 0-3.8h.09A1.6 1.6 0 0 0 5.16 8.6a1.6 1.6 0 0 0-.33-1.77l-.06-.06a1.9 1.9 0 1 1 2.7-2.7l.06.06a1.6 1.6 0 0 0 1.77.33h.08a1.6 1.6 0 0 0 1-1.47V2.8a1.9 1.9 0 0 1 3.8 0v.09a1.6 1.6 0 0 0 1 1.47 1.6 1.6 0 0 0 1.77-.33l.06-.06a1.9 1.9 0 1 1 2.7 2.7l-.06.06a1.6 1.6 0 0 0-.33 1.77v.08a1.6 1.6 0 0 0 1.47 1h.17a1.9 1.9 0 0 1 0 3.8h-.09a1.6 1.6 0 0 0-1.47 1z"/>
+          </svg>
+        </span>
+        <span class="rail__label">Settings</span>
+      </button>
+    </div>
+
+    <div class="rail__foot">
+      <div class="rail__who" id="whoBox" title="">
+        <span class="avatar" id="avatar">?</span>
+        <span class="rail__label rail__who-name" id="who"></span>
+      </div>
+      <button class="rail__item rail__item--quiet" id="btnLogout" title="Sign out">
+        <span class="rail__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M12 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6"/></svg>
+        </span>
+        <span class="rail__label">Sign out</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── tray: the project you are in, and everything inside it ──
+       Only the active project is named. The rest live behind the switcher,
+       with a search box, because three restaurants become thirty. -->
+  <aside class="tray" id="tray" aria-label="Project">
+
+    <div class="switch" id="switch">
+      <button class="switch__btn" id="switchBtn" type="button" aria-expanded="false" aria-haspopup="listbox">
+        <span class="switch__thumb" id="switchThumb"></span>
+        <span class="switch__text">
+          <span class="switch__name" id="switchName">—</span>
+          <span class="switch__slug" id="switchSlug"></span>
+        </span>
+        <svg class="switch__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+      </button>
+
+      <div class="switch__menu" id="switchMenu" hidden role="listbox">
+        <div class="switch__search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="switchSearch" type="search" placeholder="Search projects…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="switch__list" id="switchList"></div>
+        <button class="switch__add" id="btnNewSwitch" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add project
+        </button>
+      </div>
+    </div>
+
+    <!-- everything this project has -->
+    <nav class="pnav" id="pnav" aria-label="Sections of this project"></nav>
+
+    <!-- Floats over the nav rather than sitting after it: "add another" is the
+         one thing that should never be a scroll away. -->
+    <div class="tray__fab">
+      <button class="fab" id="btnNewFab" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add project</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── main ── -->
+  <div class="main" id="main">
+    <p class="banner banner--warn" id="toolWarn" hidden></p>
+
+    <!-- projects -->
+    <section class="view" id="viewList" hidden>
+      <div class="view__head">
+        <div>
+          <h1>Projects</h1>
+          <p class="sub" id="listSub">Every restaurant on this server.</p>
+        </div>
+        <button class="btn btn--primary" id="btnNew">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          New project
+        </button>
+      </div>
+      <div class="grid" id="projectGrid"></div>
+    </section>
+
+    <!-- one project: a header, then whichever section the nav is on -->
+    <section class="view" id="viewOne" hidden>
+      <div class="view__head view__head--project">
+        <div>
+          <h1 id="oneName">—</h1>
+          <p class="sub">
+            <a class="link" id="oneUrl" target="_blank" rel="noopener"></a>
+            <span class="pill" id="oneState"></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ── overview ── -->
+      <div class="pane" id="paneOverview" hidden>
+        <div class="kpis" id="kpis"></div>
+
+        <div class="card chart">
+          <div class="chart__head">
+            <div>
+              <h2 class="chart__title">Traffic</h2>
+              <p class="chart__sub" id="chartSub">Guests who opened this menu.</p>
+            </div>
+            <div class="seg" id="rangeSeg" role="group" aria-label="Time range">
+              <button data-days="7" type="button">7d</button>
+              <button data-days="30" type="button" class="is-on">30d</button>
+              <button data-days="90" type="button">90d</button>
+            </div>
+          </div>
+          <div id="trendChart"></div>
+        </div>
+
+        <div class="ovgrid">
+          <div class="card card--form">
+            <h2 class="chart__title">This project</h2>
+            <div class="kv" id="projectFacts"></div>
+          </div>
+          <div class="card card--form">
+            <h2 class="chart__title">Where visits came from</h2>
+            <div id="sourceSplit"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── digital menu ──
+           Controls on the left, the real thing on the right. Replacing a PDF
+           and then hunting for a tab to check it is the slow way round; the
+           preview is the same page a guest opens, in the space that was
+           otherwise empty. -->
+      <div class="pane" id="paneMenu" hidden>
+        <div class="split">
+          <div class="split__side">
+            <div class="features features--single" id="featMenu"></div>
+          </div>
+          <div class="split__main">
+            <section class="card preview">
+              <div class="preview__head">
+                <div>
+                  <h2 class="chart__title">Live preview</h2>
+                  <p class="chart__sub" id="previewSub">Exactly what a guest sees.</p>
+                </div>
+                <div class="preview__acts">
+                  <button class="iconbtn" id="previewReload" title="Reload the preview" aria-label="Reload the preview">
+                    <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.6 4"/><path d="M20 5v6h-6"/></svg>
+                  </button>
+                  <a class="iconbtn" id="previewOpen" target="_blank" rel="noopener" title="Open in a new tab" aria-label="Open in a new tab">
+                    <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="preview__frame" id="previewFrame"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── qr code ──
+           Type a link, optionally drop a logo in the middle, and the code is
+           drawn in the browser as you type. Nothing is uploaded to make one. -->
+      <div class="pane" id="paneQr" hidden>
+        <div class="qrwrap">
+          <section class="card qrform">
+            <h2 class="chart__title">QR code</h2>
+            <p class="chart__sub">Print it for the table. Scanning it opens the link below.</p>
+
+            <label class="field">
+              <span>Link this code opens</span>
+              <input id="qrLink" type="url" spellcheck="false" placeholder="https://…">
+              <em class="hint" id="qrLinkHint"></em>
+            </label>
+
+            <label class="check">
+              <input type="checkbox" id="qrUseLogo">
+              <span>Put a logo in the middle</span>
+            </label>
+
+            <div id="qrLogoBox" hidden>
+              <label class="qrlogo" id="qrLogoDrop">
+                <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                <img class="qrlogo__img" id="qrLogoImg" alt="" hidden>
+                <span class="qrlogo__empty" id="qrLogoEmpty">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                  Choose a logo
+                </span>
+              </label>
+              <div class="qrsize">
+                <label for="qrLogoPct">Logo size</label>
+                <input type="range" id="qrLogoPct" min="8" max="22" step="1" value="18">
+                <output id="qrLogoPctOut">18%</output>
+              </div>
+              <button class="btn btn--sm btn--ghost btn--danger" type="button" id="qrLogoRemove" hidden>Remove logo</button>
+            </div>
+
+            <div class="row">
+              <label class="field field--slim">
+                <span>Code colour</span>
+                <input id="qrDark" type="color" value="#000000">
+              </label>
+              <label class="field field--slim">
+                <span>Background</span>
+                <input id="qrLight" type="color" value="#ffffff">
+              </label>
+            </div>
+
+            <p class="msg msg--bad" id="qrError" hidden></p>
+            <p class="msg msg--good" id="qrOk" hidden>Saved.</p>
+
+            <div class="qractions">
+              <button class="btn btn--primary btn--sm" type="button" id="qrSave">Save settings</button>
+              <button class="btn btn--sm" type="button" id="qrPng">Download PNG</button>
+              <button class="btn btn--sm" type="button" id="qrSvg">Download SVG</button>
+              <button class="btn btn--sm" type="button" id="qrPrint">Print</button>
+            </div>
+          </section>
+
+          <section class="card qrpreview">
+            <h2 class="chart__title">Preview</h2>
+            <p class="chart__sub" id="qrMeta"></p>
+            <div class="qrcanvas" id="qrCanvas"></div>
+            <p class="qrnote" id="qrNote"></p>
+          </section>
+        </div>
+      </div>
+
+      <!-- ── ordering ── -->
+      <div class="pane" id="paneOrder" hidden><div class="features features--single" id="featOrder"></div></div>
+
+      <!-- ── project settings ── -->
+      <div class="pane" id="paneSettings" hidden>
+      <form class="card card--form" id="settingsForm">
+        <div class="row">
+          <label class="field">
+            <span>Restaurant name</span>
+            <input id="setName" required minlength="2">
+          </label>
+          <label class="field">
+            <span>Address</span>
+            <div class="slugbox">
+              <span class="slugbox__pre">/</span>
+              <input id="setSlug" spellcheck="false" required>
+              <span class="slugbox__post">/</span>
+            </div>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span>Tagline <i>optional</i></span>
+            <input id="setTagline" maxlength="140" placeholder="Pure veg · No palm oil">
+          </label>
+          <label class="field field--slim">
+            <span>Accent colour</span>
+            <input id="setAccent" type="color" value="#a9762f">
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="setPublished" checked>
+          <span>Published — guests can open this address</span>
+        </label>
+
+        <p class="msg msg--bad" id="settingsError" hidden></p>
+        <p class="msg msg--good" id="settingsOk" hidden>Saved.</p>
+
+        <div class="card__foot">
+          <button class="btn btn--ghost btn--danger" type="button" id="btnDelete">Delete project</button>
+          <button class="btn btn--primary" type="submit">Save changes</button>
+        </div>
+      </form>
+      </div>
+    </section>
+
+    <!-- settings -->
+    <section class="view" id="viewSettings" hidden>
+      <div class="view__head">
+        <div>
+          <h1>Settings</h1>
+          <p class="sub">This account, and how this server is exposed.</p>
+        </div>
+      </div>
+
+      <h2 class="section">Account</h2>
+      <div class="card card--form">
+        <div class="kv">
+          <div class="kv__row">
+            <span class="kv__k">Signed in as</span>
+            <span class="kv__v" id="setUser">—</span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__k">Password</span>
+            <span class="kv__v">
+              Stored as a scrypt hash on this PC. There is no reset.
+            </span>
+          </div>
+        </div>
+        <div class="card__foot card__foot--end">
+          <button class="btn" id="btnPassword">Change password</button>
+        </div>
+      </div>
+
+      <h2 class="section">This server</h2>
+      <div class="card card--form">
+        <div class="kv" id="serverInfo"></div>
+      </div>
+
+      <h2 class="section">PDF converter</h2>
+      <div class="card card--form">
+        <div class="kv" id="toolInfo"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+<!-- ════════════  NEW PROJECT  ════════════ -->
+<dialog class="modal" id="newModal">
+  <form method="dialog" id="newForm">
+    <h2>New project</h2>
+    <p class="sub">A name, an address, and the menu PDF. The 3D book builds itself.</p>
+
+    <label class="field">
+      <span>Restaurant name</span>
+      <input id="newName" required minlength="2" placeholder="Sonam&rsquo;s Kitchen">
+    </label>
+
+    <label class="field">
+      <span>Address</span>
+      <div class="slugbox">
+        <span class="slugbox__pre">/</span>
+        <input id="newSlug" spellcheck="false" required placeholder="sonams-kitchen">
+        <span class="slugbox__post">/</span>
+      </div>
+      <em class="hint">This is what a guest types, and what the QR code will point at.</em>
+    </label>
+
+    <div class="row">
+      <label class="field">
+        <span>Tagline <i>optional</i></span>
+        <input id="newTagline" maxlength="140" placeholder="Pure veg &middot; No palm oil">
+      </label>
+      <label class="field field--slim">
+        <span>Accent</span>
+        <input id="newAccent" type="color" value="#a9762f">
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Menu PDF <i>optional — you can add it later</i></span>
+      <input id="newPdf" type="file" accept="application/pdf,.pdf">
+    </label>
+
+    <p class="msg msg--bad" id="newError" hidden></p>
+
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+      <button class="btn btn--primary" type="submit" id="newSubmit">Create project</button>
+    </div>
+  </form>
+</dialog>
+
+
+<!-- ════════════  CHANGE PASSWORD  ════════════ -->
+<dialog class="modal" id="passModal">
+  <form method="dialog" id="passForm">
+    <h2>Change password</h2>
+    <p class="sub">Every signed-in device is signed out afterwards, including this one.</p>
+    <label class="field">
+      <span>Current password</span>
+      <input id="passCurrent" type="password" required autocomplete="current-password">
+    </label>
+    <label class="field">
+      <span>New password</span>
+      <input id="passNext" type="password" required minlength="10" autocomplete="new-password">
+      <em class="hint">At least 10 characters. A short phrase beats a scrambled word.</em>
+    </label>
+    <p class="msg msg--bad" id="passError" hidden></p>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+      <button class="btn btn--primary" type="submit">Change it</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="charts.js"></script>
+<script src="qr.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

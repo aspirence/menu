@@ -16,6 +16,18 @@ Jugnu-menu/Jugnu Menu.pdf
 # moved aside rather than deleted when the three cards were consolidated here.
 scorpio-club/.git-menubook/
 
+# ─────────────────────────── platform state ───────────────────────────
+# Everything the admin panel owns at runtime: the superadmin's password hash,
+# the live session tokens, and the project list. Machine-specific and holding
+# a credential, so it is never committed — a fresh clone starts at the
+# first-run setup screen and re-adopts the three hand-built menus.
+platform/data/
+
+# Projects the panel created: uploaded PDFs and the pages rendered from them.
+# These are a restaurant's own artwork, arriving after the clone, and they run
+# to tens of megabytes each.
+projects/
+
 # ─────────────────────────── droppings ───────────────────────────
 node_modules/
 __pycache__/
