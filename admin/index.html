@@ -261,6 +261,14 @@
               <em class="hint" id="qrLinkHint"></em>
             </label>
 
+            <!-- Shown only when a saved link points at a different host than
+                 the one the panel is open on — the case that bites after a
+                 move to a real domain. -->
+            <p class="msg msg--bad" id="qrStale" hidden>
+              <span id="qrStaleText"></span>
+              <button class="btn btn--sm" type="button" id="qrStaleFix">Point it at this domain</button>
+            </p>
+
             <label class="check">
               <input type="checkbox" id="qrUseLogo">
               <span>Put a logo in the middle</span>

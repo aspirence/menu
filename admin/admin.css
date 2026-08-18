@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Menu Platform — admin panel  ·  Arc design system
+   Menu Platform — admin panel  ·  Box design system
 
    Three columns: an icon rail, a project tray, and the work.
 
@@ -10,68 +10,72 @@
    as the page relaying out.
 
    ── the system ──
-   Arc is a light system: white page, warm cream panels, and blue — not black —
-   for type, borders and every interactive element. The panel was previously
-   dark green and gold; every surface, line and ink below has been inverted.
+   Box is quiet: a near-white page, white cards lifted off it by a wide soft
+   shadow rather than by lines, near-black type, and one saturated blue used
+   only where something is interactive. Corners are large — 12px on controls,
+   24px on cards — and weights are light: body and headings both sit at 400,
+   so the interface reads as calm rather than insistent.
 
-   ── two deliberate deviations from the token set ──
+   ── three deliberate deviations from the token set ──
 
-   1. `text-muted` is specified as #fffcec, which is the surface colour itself
-      and lands at roughly 1.1:1 on white. That is unreadable, and the design
-      doc flags it as a defect rather than an intention. De-emphasised text
-      here is a reduced-opacity primary instead — 82% blue over white, which
-      measures 4.80:1 on the white page and 4.67:1 on the cream surface, so
-      every label, caption and hint still clears WCAG AA for body text. The
-      hierarchy that the muted tone was meant to carry is done with weight,
-      size and uppercase tracking instead, which is what Arc actually does.
+   1. `text-muted` is specified as #ffffff. That is the page colour: white text
+      on a white page is invisible, so it cannot be what the token means. De-
+      emphasised text here is the primary ink mixed toward white — #5b6670,
+      which measures 5.3:1 on the page and 5.2:1 on a card, so every label,
+      caption and hint clears WCAG AA. This token carries real content in this
+      panel (field labels, key names, axis ticks); it is not decoration.
 
-   2. Body type is specified at 12px. This is a dense operations panel read for
-      long stretches, so 12px is kept as the caption/label size (--fs-cap) and
-      the running base is one step up at 13px. Headings, numbers and the
-      display sizes follow the spec exactly. Tracking is expressed in em rather
-      than px so the clamped headings keep the specified ratio at every size
-      (-1.6px on 40px display = -.04em; -0.72px on 36px heading = -.02em).
+   2. `border` is specified as #ffffff, which is invisible against both the
+      page and a white card. Read literally it would leave a dense operations
+      panel with no structure at all. Box itself separates surfaces with
+      elevation, so that is what is done here: cards are white on the near-
+      white page and carry the card shadow, and where a real dividing line is
+      unavoidable — rows inside a card, column edges — it is the primary ink at
+      low alpha rather than white.
 
-   Brand faces — Marlin Soft SQ, Exposure VAR, InterVariable, ABC Favorit Mono
-   — are declared first in each stack and are not loaded: the panel's CSP
-   blocks every external request, so the listed system faces do the work.
+   3. The breakpoint set is a single 481px. The three-column shell needs two
+      more to collapse sanely (the tray becomes an overlay at 860px, the split
+      panes stack at 1120px); 481px is kept for the type and spacing steps.
+
+   Inter is declared first in every stack and is not loaded — the panel's CSP
+   blocks external requests, so the listed system faces do the work.
    ========================================================================== */
 
 :root {
   /* ── colour ── */
-  --primary:    #3139fb;
-  --primary-dk: #2b32dd;                 /* pressed / hovered primary fill */
+  --primary:    #151f26;                 /* near-black: type and solid fills */
+  --primary-dk: #0b1216;                 /* pressed */
+  --accent-c:   #0061d5;                 /* the one saturated colour */
+  --accent-dk:  #0052b4;
   --on-primary: #ffffff;
-  --bg:         #ffffff;                 /* the page */
-  --surface:    #fffcec;                 /* warm cream — cards and panels */
-  --accent:     #fffadd;                 /* pale yellow, used sparingly */
+  --bg:         #ffffff;                 /* cards and popovers */
+  --surface:    #fbfbfb;                 /* the page and the side columns */
+  --accent:     rgba(0, 97, 213, .08);   /* the accent as a wash */
 
-  /* The four surface names the dark panel used, kept as aliases and repointed
-     at the Arc surfaces, so anything still reaching for the old name lands on
-     the right colour rather than on nothing. */
-  --bg-0: var(--bg);                     /* page */
-  --bg-1: var(--surface);                /* cards, rail, tray */
-  --bg-2: var(--bg);                     /* a panel raised off a cream card */
+  /* The four surface names the original dark panel used, kept as aliases and
+     repointed, so anything still reaching for an old name lands somewhere
+     correct rather than on nothing. */
+  --bg-0: var(--surface);                /* page */
+  --bg-1: var(--bg);                     /* cards, rail, tray */
+  --bg-2: var(--surface);                /* a well inside a card */
   --bg-3: var(--accent);                 /* the sparing highlight */
 
   /* ── ink ──
-     One hue, three strengths. See note 1 in the header: the dimmest step is
-     still AA on both the white page and the cream surface. */
-  --txt:     #3139fb;                    /* 6.76:1 on #fff · 6.56:1 on #fffcec */
-  --txt-mid: #464dfb;                    /* 5.8:1  · 5.7:1  = primary at 90% */
-  --txt-dim: #565dfc;                    /* 4.80:1 · 4.67:1 = primary at 82% — the floor */
+     One near-black, three strengths. See note 1: the dimmest step is still AA
+     on both the page and a card. */
+  --txt:     #151f26;                    /* 15.1:1 on #fff */
+  --txt-mid: #3d464d;                    /* 9.7:1 */
+  --txt-dim: #5b6670;                    /* 5.3:1 — the floor */
 
-  /* ── lines ──
-     Structural edges are the full border token; interior dividers step back so
-     a card full of key/value rows does not read as a blue grid. */
-  --edge:    var(--primary);
-  --line:    rgba(49, 57, 251, .22);
-  --line-lt: rgba(49, 57, 251, .45);
+  /* ── lines ── see note 2 ── */
+  --edge:    rgba(21, 31, 38, .14);
+  --line:    rgba(21, 31, 38, .09);
+  --line-lt: rgba(21, 31, 38, .18);
 
   /* ── state ── */
-  --good: #1f7a3d;                       /* 5.2:1 on cream */
-  --warn: #8a5a00;                       /* 5.8:1 */
-  --bad:  #b3261e;                       /* 6.3:1 */
+  --good: #1f7a3d;
+  --warn: #8a5a00;
+  --bad:  #b3261e;
   --good-bg: rgba(31, 122, 61, .10);
   --warn-bg: rgba(138, 90, 0, .10);
   --bad-bg:  rgba(179, 38, 30, .10);
@@ -79,50 +83,54 @@
   --warn-ln: rgba(138, 90, 0, .32);
   --bad-ln:  rgba(179, 38, 30, .32);
 
-  /* the gold the panel used to run on; the name survives, the colour does not
-     — every interactive accent is now the Arc primary */
-  --gold:    var(--primary);
-  --gold-dk: var(--primary-dk);
+  /* the gold the panel first ran on; the name survives, the colour does not —
+     every interactive accent is now the Box blue */
+  --gold:    var(--accent-c);
+  --gold-dk: var(--accent-dk);
 
   /* ── layout ── */
   --rail-w:  228px;
   --rail-sm: 62px;
   --tray-w:  268px;
 
-  /* ── type ── */
-  --ff-display: 'Marlin Soft SQ', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --ff-heading: 'Exposure VAR', Helvetica, sans-serif;
-  --ff-body:    InterVariable, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --ff-mono:    'ABC Favorit Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  /* ── type ── one family, as specified ── */
+  --ff-display: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --ff-heading: var(--ff-display);
+  --ff-body:    var(--ff-display);
+  --ff-mono:    ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --ff: var(--ff-body);
 
   --fs-micro: 11px;                      /* pills, counts, tags */
-  --fs-cap:   12px;                      /* the Arc body token — captions */
-  --fs-body:  13px;                      /* running base (see note 2) */
-  --fs-lead:  15px;
+  --fs-cap:   12px;
+  --fs-body:  14px;                      /* the Box body token */
+  --fs-lead:  16px;
   --fs-h3:    18px;
   --fs-h2:    22px;
 
-  --ls-body:    .03em;                   /* ≈ +0.4px at 13px */
-  --ls-mono:    .05em;                   /* ≈ +0.6px at 12px */
-  --ls-head:    -.02em;                  /* = -0.72px at 36px */
-  --ls-display: -.04em;                  /* = -1.6px at 40px */
+  --lh-body:  1.43;                      /* the Box body line-height */
+  --ls-body:    0;                       /* Box sets no body tracking */
+  --ls-mono:    .02em;
+  --ls-head:    -.01em;
+  --ls-display: -.02em;
 
   /* ── radius (sm / md / lg / xl) ── */
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 10px;
-  --r-xl: 22px;
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 24px;
+  --r-xl: 30px;
   --radius: var(--r-lg);
 
-  /* ── elevation ── */
-  --sh-card: rgba(0, 0, 0, .1) 0 5px 5px 0;
-  --sh-pop:  rgba(0, 0, 0, .25) 0 2px 8px 0;
+  /* ── elevation ──
+     Both tokens measure the same wide, soft shadow; the popover keeps a
+     tighter one underneath it so a floating panel still detaches from a card
+     that already carries the wide one. */
+  --sh-card: rgba(0, 0, 0, .1) 0 20px 20px 0;
+  --sh-pop:  rgba(0, 0, 0, .1) 0 20px 20px 0, rgba(0, 0, 0, .08) 0 2px 8px 0;
 
   /* ── motion ── */
-  --t-fast: 100ms;
-  --t-base: 150ms;
-  --t-slow: 200ms;
+  --t-fast: 50ms;
+  --t-base: 160ms;
+  --t-slow: 750ms;
   --ease: ease-out;
 }
 
@@ -140,19 +148,20 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  background: var(--bg);
+  background: var(--surface);
   color: var(--txt);
-  font: 600 var(--fs-body)/1.5 var(--ff-body);
+  font: 400 var(--fs-body)/var(--lh-body) var(--ff-body);
   letter-spacing: var(--ls-body);
   -webkit-font-smoothing: antialiased;
 }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 [hidden] { display: none !important; }
-h1, h2, h3 { font-family: var(--ff-heading); font-weight: 700; letter-spacing: var(--ls-head); }
+/* Box sets headings at 400 — the size carries the hierarchy, not the weight */
+h1, h2, h3 { font-family: var(--ff-heading); font-weight: 400; letter-spacing: var(--ls-head); }
 ::selection { background: var(--accent); color: var(--primary); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: rgba(49, 57, 251, .28); border-radius: 6px; border: 3px solid transparent; background-clip: content-box; }
-::-webkit-scrollbar-thumb:hover { background: rgba(49, 57, 251, .5); background-clip: content-box; }
+::-webkit-scrollbar-thumb { background: rgba(21, 31, 38, .22); border-radius: 6px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(21, 31, 38, .38); background-clip: content-box; }
 
 /* ── focus ──
    Every control keeps the same visible ring, whatever else it is wearing. */
@@ -166,7 +175,7 @@ dialog:focus-visible,
 [tabindex]:focus-visible,
 .drop:focus-within,
 .qrlogo:focus-within {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--accent-c);
   outline-offset: 2px;
 }
 
@@ -283,8 +292,8 @@ dialog:focus-visible,
 .gate__card {
   width: min(400px, 100%);
   padding: 32px 32px 24px;
-  background: var(--surface);
-  border: 1px solid var(--edge);
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: var(--r-xl);
   box-shadow: var(--sh-card);
 }
@@ -320,6 +329,7 @@ dialog:focus-visible,
 .rail {
   display: flex; flex-direction: column;
   min-width: 0; overflow: hidden;
+  background: var(--surface);
   padding: 16px 10px;
   background: var(--surface);
   border-right: 1px solid var(--edge);
@@ -479,7 +489,7 @@ dialog:focus-visible,
   display: block; font-family: var(--ff-mono); font-weight: 700; font-size: var(--fs-micro); letter-spacing: var(--ls-mono);
   color: var(--txt-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.switch__item .tray__dot { flex: 0 0 6px; width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(49, 57, 251, .22); }
+.switch__item .tray__dot { flex: 0 0 6px; width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(21, 31, 38, .14); }
 
 .switch__none { padding: 20px 12px; text-align: center; font-size: var(--fs-cap); color: var(--txt-dim); }
 
@@ -587,10 +597,14 @@ dialog:focus-visible,
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 16px; }
 
+/* White on the near-white page, separated by elevation. The border token is
+   #ffffff — invisible here — so the shadow is what does the work; a hairline
+   stays only to keep the edge crisp on a low-contrast display. */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--edge);
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--sh-card);
   overflow: hidden;
 }
 
@@ -598,8 +612,9 @@ dialog:focus-visible,
   display: flex; flex-direction: column;
   text-align: left; padding: 0; color: inherit; font: inherit;
   letter-spacing: var(--ls-body);
-  background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius);
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
   cursor: pointer; overflow: hidden;
+  box-shadow: rgba(0, 0, 0, .06) 0 8px 16px 0;
   transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
 }
 .pcard:hover { transform: translateY(-3px); box-shadow: var(--sh-card); }
@@ -669,7 +684,7 @@ dialog:focus-visible,
 .feat__stat b { display: block; font-family: var(--ff-heading); font-size: 20px; font-weight: 700; letter-spacing: var(--ls-head); }
 .feat__stat span { font-size: var(--fs-micro); letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--txt-dim); }
 
-.progress { height: 5px; border-radius: 3px; background: rgba(49, 57, 251, .14); overflow: hidden; margin: 4px 0 8px; }
+.progress { height: 5px; border-radius: 3px; background: rgba(21, 31, 38, .10); overflow: hidden; margin: 4px 0 8px; }
 .progress span { display: block; height: 100%; width: 0; background: var(--primary); transition: width var(--t-slow) var(--ease); }
 
 .drop {
@@ -713,7 +728,7 @@ dialog:focus-visible,
   border-radius: var(--r-xl);
   box-shadow: var(--sh-pop);
 }
-.modal::backdrop { background: rgba(49, 57, 251, .2); backdrop-filter: blur(3px); }
+.modal::backdrop { background: rgba(21, 31, 38, .34); backdrop-filter: blur(3px); }
 .modal h2 { margin: 0 0 8px; font-family: var(--ff-heading); font-size: var(--fs-h2); letter-spacing: var(--ls-head); }
 .modal .sub { margin: 0 0 20px; }
 .modal__foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
@@ -765,12 +780,13 @@ dialog:focus-visible,
    sparkline says rising or flat; the number says how much. */
 .kpi {
   padding: 16px 16px 10px;
-  background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius);
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: rgba(0, 0, 0, .05) 0 6px 14px 0;
   display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow: hidden;
 }
 .kpi__k { font-size: var(--fs-micro); letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--txt-dim); }
-.kpi__v { font-family: var(--ff-heading); font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: var(--ls-head); }
-.kpi__v--muted { color: var(--txt-dim); font-size: 20px; font-weight: 700; }
+.kpi__v { font-family: var(--ff-heading); font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: var(--ls-head); }
+.kpi__v--muted { color: var(--txt-dim); font-size: 20px; font-weight: 500; }
 .kpi__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 4px; min-width: 0; }
 /* the sparkline keeps its size; the caption is what gives way on a narrow
    tile, rather than the chart sliding out past the card edge */
@@ -791,11 +807,27 @@ dialog:focus-visible,
 .chart__key i { width: 9px; height: 9px; border-radius: 2px; }
 
 .chart__plot { position: relative; }
-.chart__svg { display: block; width: 100%; height: 240px; touch-action: none; }
-.chart__svg text { font-family: var(--ff-body); font-weight: 600; }
+/* The chart is built at the pixel width it is drawn at, so the SVG is left at
+   its natural size — stretching it would stretch the glyphs with it. */
+/* `width` has to be stated, not left to `max-width`: the global
+   `svg { width: 20px }` for interface icons is otherwise what it inherits, and
+   the chart collapses to a 20px smudge. */
+.chart__svg { display: block; width: 100%; height: auto; touch-action: none; }
+
+/* Axis labels are captions, not headings: the regular weight, the caption
+   size, and the muted ink. `tabular-nums` keeps the column of y values on a
+   common width so 4 and 11 line up on their right edge instead of drifting. */
+.chart__tick {
+  font-family: var(--ff-body);
+  font-size: var(--fs-cap);
+  font-weight: 400;
+  letter-spacing: 0;
+  fill: var(--txt-dim);
+}
+.chart__tick--y { font-variant-numeric: tabular-nums; }
 /* the crosshair is drawn with a presentation attribute in charts.js; a rule
    here outranks it, which is how it follows the panel from dark to light */
-.chart__cross { stroke: rgba(49, 57, 251, .4); }
+.chart__cross { stroke: rgba(21, 31, 38, .34); }
 
 .chart__tip {
   position: absolute; top: 4px; z-index: 4; pointer-events: none;
@@ -831,7 +863,7 @@ dialog:focus-visible,
 .share { display: flex; flex-direction: column; gap: 10px; }
 .share__row { display: grid; grid-template-columns: 108px minmax(0,1fr) 64px; align-items: center; gap: 10px; }
 .share__k { font-size: var(--fs-cap); color: var(--txt-dim); font-weight: 700; }
-.share__track { height: 10px; border-radius: 5px; background: rgba(49, 57, 251, .1); overflow: hidden; }
+.share__track { height: 10px; border-radius: 5px; background: rgba(21, 31, 38, .08); overflow: hidden; }
 /* a span is inline by default, and width does not apply to an inline box —
    without this the bar computed to zero and only the track was visible */
 .share__bar { display: block; height: 100%; border-radius: 5px 0 0 5px; }

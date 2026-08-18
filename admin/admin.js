@@ -686,6 +686,10 @@
    */
   let qrState = { code: null, logo: null, project: null };
 
+  /* The address of this project's own menu on whatever domain the panel is
+     currently open on. Nothing about it is stored, so it follows the site. */
+  const ownMenuLink = p => withQrMarker(location.origin + '/' + p.slug + '/');
+
   const withQrMarker = link => {
     try {
       const u = new URL(link);
@@ -712,6 +716,20 @@
 
     $('#qrLinkHint').textContent =
       'Scans are only counted when the link ends in ?src=qr — it is added for you.';
+
+    /* A link saved on one domain and opened on another is the trap this whole
+       screen has: the code still prints, still scans, and sends every guest to
+       a machine they cannot reach. Nothing is changed silently — the mismatch
+       is stated and fixing it is one click. */
+    let staleHost = '';
+    try { if (q.link) staleHost = new URL(q.link).host; } catch { /* unparseable */ }
+    const stale = staleHost && staleHost !== location.host;
+    $('#qrStale').hidden = !stale;
+    if (stale) {
+      $('#qrStaleText').textContent =
+        `This code points at ${staleHost}, but you are on ${location.host}. ` +
+        `Printed as it is, it would send guests to the old address.`;
+    }
 
     // the stored logo, if there is one, before the first draw
     qrState.logo = null;
@@ -835,6 +853,12 @@
       } catch (err) { show($('#qrError'), err.message); }
     };
 
+    $('#qrStaleFix').onclick = () => {
+      $('#qrLink').value = ownMenuLink(qrState.project);
+      $('#qrStale').hidden = true;
+      drawQr();
+    };
+
     $('#qrSave').onclick = async () => {
       show($('#qrError'), '');
       $('#qrOk').hidden = true;
@@ -843,7 +867,16 @@
           method: 'PATCH',
           body: {
             qr: {
-              link: withQrMarker($('#qrLink').value.trim()),
+              /* An empty link means "this project's own menu", which is
+                 resolved against the current origin every time it is drawn.
+                 Storing the absolute URL instead would freeze the domain the
+                 code was made on — so a QR generated on localhost would keep
+                 pointing at localhost after the site went live. Only a link
+                 the operator deliberately aimed elsewhere is stored whole. */
+              link: (() => {
+                const typed = withQrMarker($('#qrLink').value.trim());
+                return typed === ownMenuLink(qrState.project) ? '' : typed;
+              })(),
               useLogo: $('#qrUseLogo').checked,
               dark: $('#qrDark').value,
               light: $('#qrLight').value,

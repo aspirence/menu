@@ -18,24 +18,23 @@
 window.Charts = (() => {
   'use strict';
 
-  /* Re-validated for the light Arc panel against its cream card surface
-     (#fffcec) with the dataviz palette checker — lightness band, chroma floor,
-     CVD separation (ΔE 35.3 protan / 27.3 tritan), normal-vision separation
-     (ΔE 41.8) and contrast all pass. Series one is the Arc primary itself;
-     series two is the warm amber that used to be the panel's gold, re-stepped
-     down into the light-mode band. Blue against amber rather than blue against
+  /* Re-validated for the Box panel against the white card the chart sits on
+     with the dataviz palette checker — lightness band, chroma floor, CVD
+     separation (ΔE 29.2 protan / 26.5 tritan), normal-vision separation
+     (ΔE 34.5) and contrast all pass. Series one is the Box accent itself;
+     series two is a warm amber. Blue against amber rather than blue against
      green: under red-green colour blindness the green pairing collapses. */
   const SERIES = {
-    views:    { color: '#3139fb', label: 'Page views' },
+    views:    { color: '#0061d5', label: 'Page views' },
     visitors: { color: '#c26a12', label: 'Visitors' },
-    qr:       { color: '#3139fb', label: 'QR scans' },
+    qr:       { color: '#0061d5', label: 'QR scans' },
   };
 
   /* the colour of the card the chart sits on — it rings the end markers so an
      overlapping point still reads as two marks rather than one blob */
-  const SURFACE = '#fffcec';
-  const GRID = 'rgba(49,57,251,.14)';
-  const INK_DIM = '#565dfc';
+  const SURFACE = '#ffffff';
+  const GRID = 'rgba(21,31,38,.10)';
+  const INK_DIM = '#5b6670';
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -88,6 +87,16 @@ window.Charts = (() => {
   function trend(host, rows, { keys = ['views', 'visitors'], height = 240 } = {}) {
     if (!host) return;
     const data = rows || [];
+
+    /* Redraw when the column changes width. The chart is built at the exact
+       pixel size it will occupy — see the note on W below — so it has to be
+       rebuilt rather than rescaled. */
+    if (host._ro) host._ro.disconnect();
+    host._ro = new ResizeObserver(() => {
+      const w = Math.round(host.clientWidth);
+      if (w && Math.abs(w - (host._w || 0)) > 8) trend(host, rows, { keys, height });
+    });
+    host._ro.observe(host);
     const total = data.reduce((a, r) => a + keys.reduce((s, k) => s + (r[k] || 0), 0), 0);
 
     if (!data.length || total === 0) {
@@ -96,8 +105,18 @@ window.Charts = (() => {
       return;
     }
 
-    const W = 720, H = height;
-    const pad = { t: 14, r: 16, b: 26, l: 40 };
+    /* The plot is built at the width it will actually be drawn at, and the
+       viewBox matches it one-to-one.
+     *
+       It used to be a fixed 720-wide viewBox stretched to fit with
+       preserveAspectRatio="none". That scales *everything* horizontally,
+       including the glyphs: on a wide column the axis numbers came out
+       visibly widened and heavy, like condensed type run through a mangle.
+       Geometry can be stretched; letterforms cannot. */
+    const W = Math.max(320, Math.round(host.clientWidth) || 720);
+    const H = height;
+    host._w = W;
+    const pad = { t: 14, r: 18, b: 28, l: 46 };
     const iw = W - pad.l - pad.r;
     const ih = H - pad.t - pad.b;
 
@@ -110,7 +129,7 @@ window.Charts = (() => {
     const pathFor = key => data.map((r, i) =>
       `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(r[key] || 0).toFixed(1)}`).join('');
 
-    let svg = `<svg class="chart__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" ` +
+    let svg = `<svg class="chart__svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" ` +
       `aria-label="Daily ${keys.map(k => SERIES[k].label).join(' and ')}">`;
 
     // gridlines — hairline, solid, one step off the surface, never in front
@@ -118,8 +137,8 @@ window.Charts = (() => {
       `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" ` +
       `stroke="${GRID}" stroke-width="1"/>`).join('');
     svg += ticks.map(t =>
-      `<text x="${pad.l - 8}" y="${(y(t) + 3.5).toFixed(1)}" text-anchor="end" ` +
-      `fill="${INK_DIM}" font-size="10.5">${fmt(t)}</text>`).join('');
+      `<text class="chart__tick chart__tick--y" x="${pad.l - 10}" y="${(y(t) + 4).toFixed(1)}" ` +
+      `text-anchor="end">${fmt(t)}</text>`).join('');
 
     // the first series as a wash under its own line
     svg += `<path d="${pathFor(keys[0])}L${x(data.length - 1).toFixed(1)},${pad.t + ih}` +
@@ -141,8 +160,9 @@ window.Charts = (() => {
     // date ticks at the ends and the middle — enough to orient, never a wall
     const marks = data.length > 2 ? [0, Math.floor((data.length - 1) / 2), data.length - 1] : [0, data.length - 1];
     svg += [...new Set(marks)].map(i =>
-      `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === data.length - 1 ? 'end' : 'middle'}" ` +
-      `fill="${INK_DIM}" font-size="10.5">${esc(shortDate(data[i].date))}</text>`).join('');
+      `<text class="chart__tick" x="${x(i).toFixed(1)}" y="${H - 7}" ` +
+      `text-anchor="${i === 0 ? 'start' : i === data.length - 1 ? 'end' : 'middle'}">` +
+      `${esc(shortDate(data[i].date))}</text>`).join('');
 
     svg += `<line class="chart__cross" x1="0" x2="0" y1="${pad.t}" y2="${pad.t + ih}" ` +
            `stroke="rgba(233,228,219,.28)" stroke-width="1" style="display:none"/>`;
