@@ -703,8 +703,8 @@
     $('#qrUseLogo').checked = !!q.useLogo;
     $('#qrDark').value = q.dark || '#000000';
     $('#qrLight').value = q.light || '#ffffff';
-    $('#qrLogoPct').value = q.logoPct || 18;
-    $('#qrLogoPctOut').textContent = (q.logoPct || 18) + '%';
+    $('#qrLogoPct').value = q.logoPct || 22;
+    $('#qrLogoPctOut').textContent = (q.logoPct || 22) + '%';
     $('#qrLogoBox').hidden = !q.useLogo;
     $('#qrLogoRemove').hidden = !q.hasLogo;
     show($('#qrError'), '');
@@ -757,7 +757,7 @@
     const canvas = document.createElement('canvas');
     QR.toCanvas(canvas, code, { scale: 10, margin: 4, dark, light });
 
-    if (useLogo && qrState.logo) drawLogoOn(canvas, code, Number($('#qrLogoPct').value) || 18, light);
+    if (useLogo && qrState.logo) drawLogoOn(canvas, code, Number($('#qrLogoPct').value) || 22, light);
 
     host.innerHTML = '';
     canvas.className = 'qrcanvas__img';
@@ -865,7 +865,7 @@
         scale: 40, margin: 4, dark: $('#qrDark').value, light: $('#qrLight').value,
       });
       if ($('#qrUseLogo').checked && qrState.logo) {
-        drawLogoOn(big, qrState.code, Number($('#qrLogoPct').value) || 18, $('#qrLight').value);
+        drawLogoOn(big, qrState.code, Number($('#qrLogoPct').value) || 22, $('#qrLight').value);
       }
       big.toBlob(b => saveBlob(b, qrState.project.slug + '-qr.png'), 'image/png');
     };

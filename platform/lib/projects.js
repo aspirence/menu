@@ -157,7 +157,7 @@ function update(project, patch) {
     if (q.dark !== undefined && /^#[0-9a-f]{6}$/i.test(q.dark)) next.dark = q.dark;
     if (q.light !== undefined && /^#[0-9a-f]{6}$/i.test(q.light)) next.light = q.light;
     if (q.scale !== undefined) next.scale = Math.max(4, Math.min(24, Number(q.scale) || 10));
-    if (q.logoPct !== undefined) next.logoPct = Math.max(8, Math.min(22, Number(q.logoPct) || 18));
+    if (q.logoPct !== undefined) next.logoPct = Math.max(10, Math.min(30, Number(q.logoPct) || 22));
 
     project.qr = next;
   }
@@ -252,7 +252,7 @@ function publicView(p) {
       dark: p.qr?.dark || '#000000',
       light: p.qr?.light || '#ffffff',
       scale: p.qr?.scale || 10,
-      logoPct: p.qr?.logoPct || 18,
+      logoPct: p.qr?.logoPct || 22,
       hasLogo: hasLogo(p),
     },
     id: p.id,
